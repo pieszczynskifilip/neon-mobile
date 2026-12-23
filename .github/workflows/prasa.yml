@@ -1,0 +1,38 @@
+name: Prasówka NEON
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['pobierz.py', '.github/workflows/prasa.yml']
+permissions:
+  contents: write
+concurrency:
+  group: neon-press
+  cancel-in-progress: false
+jobs:
+  aktualizacja:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            pobierz.py
+          sparse-checkout-cone-mode: false
+      - name: Pobierz kanały RSS
+        run: python3 -B pobierz.py "$RUNNER_TEMP/feed.json"
+      - name: Zapisz tylko nowy zestaw nagłówków na osobnej gałęzi
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          endpoint="repos/$GITHUB_REPOSITORY/contents/feed.json"
+          gh api "$endpoint?ref=prasowka" > entry.json
+          jq -r '.content' entry.json | base64 --decode > old.json
+          if jq -e --slurp '.[0].items==.[1].items and (.[1].generated-.[0].generated)<3600000' old.json feed.json >/dev/null; then exit 0; fi
+          jq -n --arg sha "$(jq -r '.sha' entry.json)" --arg payload "$(base64 -w 0 feed.json)" '{message:"Odświeżenie nagłówków",branch:"prasowka",sha:$sha,content:$payload}' | gh api --method PUT "$endpoint" --input - --silent
