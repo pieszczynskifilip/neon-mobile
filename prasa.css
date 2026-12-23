@@ -1,0 +1,50 @@
+.hero.oldModules .nowItem:first-child,.hero.oldModules .nowItem:last-child{display:none}
+.hero.oldModules .nowItem:nth-child(2){border-bottom:0;padding-bottom:0}
+.hero.oldModules .nowItem:nth-child(2) .n span{font-size:0}
+.hero.oldModules .nowItem:nth-child(2) .n span:before{content:'✦';font-size:14px}
+.hero.oldModules .nowItem:nth-child(2) .n{color:#eac48b}
+.pressLead{display:grid;gap:7px;position:relative;width:100%;margin:16px 0 0;padding:14px 16px;text-align:left;color:#f8e9c9;background:linear-gradient(112deg,#302021,#161014);border:1px solid #93683e;box-shadow:inset 0 0 0 2px #100d0f;border-radius:4px}
+.leadCaption,.paperLine,.paperHead,.pressMeta{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.leadCaption{color:#e2bf87;font:600 12px Georgia,serif;letter-spacing:.1em}
+#leadTitle{font:500 19px/1.26 Georgia,serif;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#leadMeta{color:#c3b39f;font-size:12px}
+#leadBadge{font:600 11px system-ui;color:#ffd69b}
+.marketTabs #newsTab{grid-column:1/-1;color:#ffdf9a;font-size:13px;border-color:#967951;min-height:42px}
+.marketTabs #newsTab.active{color:var(--cyan);border-color:#5ce8ff}
+.tech .marketHero:has(+ #market-news.active) .citadel{display:none}
+.tech .marketHero:has(+ #market-news.active) .marketTop{display:none}
+.tech .marketHero:has(+ #market-news.active){padding:0 10px 8px}
+#market-news{color:var(--text);margin-top:17px}
+.paperHead{flex-wrap:nowrap}
+.paperHead h2{margin:0;color:#ffdc95;font:600 21px/1.2 system-ui}
+.paperHead p{color:#b4cfdf;font-size:12px;margin:6px 0;line-height:1.4}
+#market-news button,#market-news summary{min-height:42px;cursor:pointer}
+#market-news button{font:600 13px/1.25 system-ui;background:#0a1934;border:1px solid #27517c;color:#c2d7f0;padding:8px 11px;border-radius:8px 2px}
+#market-news button[aria-pressed=true]{color:#a7f8ff;background:linear-gradient(150deg,#143861,#0e2252);border-color:#4fe1f8}
+#market-news button:disabled{opacity:.63;cursor:default}
+.paperTabs{display:grid;grid-template-columns:1fr 1fr 1.6fr 1fr;gap:4px;margin:10px 0 5px}
+#market-news .paperTabs button{min-width:0;padding:8px 1px}
+#market-news .paperLine button{background:transparent;border-color:transparent;padding:6px 3px;color:#a6cfff}
+#market-news .paperLine button[aria-pressed=true]{color:var(--cyan);border-bottom-color:var(--cyan)}
+#market-news .paperNotes,#market-news .detailPress{font-size:13px;line-height:1.5;color:var(--muted)}
+#market-news summary{padding:10px 0;color:#93e8ff;font-weight:600;list-style-position:inside}
+.paperNotes{border-top:1px solid var(--line);margin:4px 0}
+.paperNotes>p,.detailPress>p{margin:0 0 10px}
+.prefList{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+#pressMap{display:flex;gap:7px;overflow-x:auto;scrollbar-width:thin;padding:0 0 9px}
+#market-news #pressMap button{flex:none;color:var(--gold);font-size:12px;border-color:#665434}
+#market-news #pressMap button[aria-pressed=true]{border-color:#ffd483;background:#203867}
+.pressCard{margin:4px 0 13px;border:1px solid #295282;border-radius:14px 3px;padding:14px 14px 6px;background:linear-gradient(116deg,#102347,#091327 84%);box-shadow:inset 0 0 0 2px #060e20}
+.pressCard:first-child{border-color:#987c4b;background:linear-gradient(122deg,#122b55,#09152a 86%)}
+.pressMeta{font-size:12px;line-height:1.4;color:#adc9dd}
+.pressMeta time{margin-left:auto}
+.pressDot{font-size:10px;color:#7af7dc;letter-spacing:.05em}
+.pressTitle{display:block;color:#f3f6ff;font:650 17px/1.33 system-ui;letter-spacing:-.012em;margin:10px 0;text-decoration:none;overflow-wrap:anywhere}
+.pressTitle:after{content:' ↗';white-space:nowrap;color:var(--cyan);font-size:14px}
+.pressTags{display:flex;flex-wrap:wrap;gap:5px 12px;color:#f3cf86;font-size:12px;font-weight:650}
+.pressImpact{color:#c5d6e7;font-size:14px;line-height:1.46;margin:8px 0 11px}
+.detailPress{border-top:1px solid #223c5d}
+.pressAlso{display:block;padding:10px 0;color:var(--cyan)}
+#pressMore{width:100%;margin-bottom:14px}
+.pressEmpty{font-size:14px;padding:12px 0;color:var(--muted)}
+@media(max-width:365px){#market-news .paperTabs button{font-size:11px}.pressTitle{font-size:16px}.pressMeta,.paperHead p{font-size:11px}.paperHead h2{font-size:19px}}

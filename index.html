@@ -260,6 +260,7 @@ html.tech body{background:radial-gradient(ellipse at 70% 0,#17359080,transparent
 @media(min-width:650px){.tech .citadel{min-height:238px}}
 
 </style>
+<link rel="stylesheet" href="prasa.css?v=3.3.0">
 </head>
 <body>
 <div class="wrap">
@@ -272,7 +273,7 @@ html.tech body{background:radial-gradient(ellipse at 70% 0,#17359080,transparent
 
   <section id="view-home" class="view active">
     <section class="hero">
-      <div class="citadel"><div class="eyebrow">KRONIKA · 3.2</div><h1>Rynek<br>i system</h1></div>
+      <div class="citadel"><div class="eyebrow">KRONIKA · 3.3</div><h1>Rynek<br>i system</h1></div>
       <p id="snapshotLine">Ładowanie statusu…</p>
       <div class="healthLine"><span class="dot" id="healthDot"></span><span id="healthText">Sprawdzam system…</span></div>
       <div class="nowGrid">
@@ -282,6 +283,11 @@ html.tech body{background:radial-gradient(ellipse at 70% 0,#17359080,transparent
       </div>
     </section>
 
+    <button id="pressLead" type="button" class="pressLead">
+      <span class="leadCaption"><span>PRASÓWKA</span><span id="leadBadge">OTWÓRZ</span></span>
+      <strong id="leadTitle">Giełda i geopolityka</strong>
+      <span id="leadMeta">Sprawdzam źródła…</span>
+    </button>
     <div class="sectionTitle"><h2>SKRÓTY</h2></div>
     <section class="quickPanel">
       <button class="quick ndxQuick" data-training><b>TRENING NDX</b><small>10 sesji • Ty, M20 i M5</small></button>
@@ -312,7 +318,7 @@ html.tech body{background:radial-gradient(ellipse at 70% 0,#17359080,transparent
 
   <section id="view-market" class="view">
     <section class="marketHero">
-      <div class="citadel"><div class="eyebrow">MARKET // 3.2</div><h2 class="marketTitle">Nasdaq‑100<br>i rynki</h2></div>
+      <div class="citadel"><div class="eyebrow">MARKET // 3.3</div><h2 class="marketTitle">Nasdaq‑100<br>i rynki</h2></div>
       <div class="marketTop">
         <div>
           
@@ -321,6 +327,7 @@ html.tech body{background:radial-gradient(ellipse at 70% 0,#17359080,transparent
         <span class="livePill" id="marketFeedState">LOADING</span>
       </div>
       <div class="marketTabs" id="marketTabs">
+        <button data-market-pane="news" id="newsTab">PRASÓWKA <span id="newsCount"></span></button>
         <button class="active" data-market-pane="watch">WATCH</button>
         <button data-market-pane="train" id="trainTab">TRENING NDX</button>
         <button data-market-pane="desk">DESK</button>
@@ -330,6 +337,23 @@ html.tech body{background:radial-gradient(ellipse at 70% 0,#17359080,transparent
       </div>
     </section>
 
+    <section id="market-news" class="marketPane" aria-label="Prasówka">
+      <div class="paperHead">
+        <div><h2>Giełda i świat</h2><p id="pressStamp" role="status">Sprawdzam źródła…</p></div>
+        <button id="pressRefresh" type="button" aria-label="Pobierz wiadomości">Odśwież</button>
+      </div>
+      <div class="paperTabs" aria-label="Filtry wiadomości">
+        <button data-topic="all" aria-pressed="true">Ważne</button><button data-topic="market">Giełda</button><button data-topic="world">Geopolityka</button><button data-topic="macro">Makro</button>
+      </div>
+      <div class="paperLine"><button id="pressNew" aria-pressed="false">Od ostatniej wizyty</button><button id="pressSort" aria-pressed="false">Najnowsze</button></div>
+      <div id="pressMap" aria-label="Wybierz rynek"></div>
+      <div id="pressItems"></div>
+      <button id="pressMore" hidden>Pokaż kolejne</button>
+      <details class="paperNotes"><summary>Źródła i metoda</summary>
+      <p id="pressSources"></p>
+      <p>Wybór opiera się na czasie, temacie i słowach kluczowych w nagłówkach RSS z ostatnich 72 godzin. Podobne wpisy grupuję. Liczby obok rynków pokazują tematy w tej próbie. Wątki rynkowe to możliwe zależności, bez oceny kierunku i siły ruchu.</p>
+      <p>Godziny podaję według czasu polskiego. Otwórz nagłówek, aby przeczytać publikację. Ostatni dostęp do prasówki zapisuje się na urządzeniu.</p></details>
+    </section>
     <section id="market-train" class="marketPane"><iframe id="ndxFrame" title="Trening historyczny Nasdaq-100" sandbox="allow-scripts allow-forms"></iframe><p id="trainHint" class="footerNote">Wczytuję ćwiczenie…</p></section>
     <section id="market-watch" class="marketPane active">
       <p class="feedNotice" id="feedNotice" role="status">Sprawdzam źródło…</p>
@@ -409,8 +433,8 @@ html.tech body{background:radial-gradient(ellipse at 70% 0,#17359080,transparent
   </section>
 
   <section id="view-system" class="view">
-    <div class="citadel systemHeader"><div class="eyebrow">NEON // 3.2</div><h2 class="marketTitle">System</h2></div>
-    <div class="sectionTitle"><h2>SYSTEM CONTROL</h2><span>v3.2</span></div>
+    <div class="citadel systemHeader"><div class="eyebrow">NEON // 3.3</div><h2 class="marketTitle">System</h2></div>
+    <div class="sectionTitle"><h2>SYSTEM CONTROL</h2><span>v3.3</span></div>
     <section class="system">
       <div class="systemRow"><span>Status snapshot</span><span id="diagSnapshot">—</span></div>
       <div class="systemRow"><span>Private config</span><span id="diagLinks">—</span></div>
@@ -422,7 +446,7 @@ html.tech body{background:radial-gradient(ellipse at 70% 0,#17359080,transparent
     <div class="diag">
       <div class="diagItem"><b>Install mode</b><small id="diagStandalone">—</small></div>
       <div class="diagItem"><b>Storage</b><small id="diagStorage">—</small></div>
-      <div class="diagItem"><b>App version</b><small id="diagVersion">3.2.0</small></div>
+      <div class="diagItem"><b>App version</b><small id="diagVersion">3.3.0</small></div>
       <div class="diagItem"><b>Remote version</b><small id="diagRemoteVersion">—</small></div>
     </div>
 
@@ -475,7 +499,7 @@ html.tech body{background:radial-gradient(ellipse at 70% 0,#17359080,transparent
 <div class="toast" id="toast"></div>
 
 <script>
-const APP_VERSION='3.2.0';
+const APP_VERSION='3.3.0';
 const STORAGE_KEY='neon_config_v1';
 const NOTES_KEY='neon_capture_v1';
 
@@ -625,6 +649,7 @@ function renderStatus(data){
   STATUS=data;
   const date=data?.snapshot_at, mods=data?.modules||{};
   const archive=!data||ageMs(date)>12*3600000;
+  document.querySelector('.hero').classList.toggle('oldModules',archive);
   const at=stamp(date);
   $('snapshotLine').textContent=!data?'Status modułów jest niedostępny.':(archive?'Archiwum modułów • ':'Status modułów • ')+at;
   $('diagSnapshot').textContent=at;
@@ -633,7 +658,7 @@ function renderStatus(data){
     $(id).innerHTML=MODULES.map(k=>moduleCard(k,mods[k]||{},checks[k])).join('');
   }
   const problems=MODULES.filter(k=>checks[k].cls==='warn').length;
-  $('healthText').textContent=archive?'Brak aktualnych statusów modułów. Plan NDX działa niezależnie.':problems?'Do sprawdzenia • '+problems+' z '+MODULES.length:'Statusy w granicach świeżości';
+  $('healthText').textContent=archive?'Brak nowych statusów OPS i RADAR. Szczegóły w MODULES.':problems?'Do sprawdzenia • '+problems+' z '+MODULES.length:'Statusy w granicach świeżości';
   $('healthDot').style.background=archive||problems?'var(--warn)':'var(--good)';
   for(const [i,k] of [[1,'OPS'],[3,'RADAR']]){
     $('top'+i).textContent=k+' · '+checks[k].txt;
@@ -1020,5 +1045,7 @@ if('serviceWorker' in navigator){
   }).catch(()=>updateDiagnostics());
 }
 </script>
+<script src="tematy.js?v=3.3.0"></script>
+<script src="prasa.js?v=3.3.0"></script>
 </body>
 </html>
