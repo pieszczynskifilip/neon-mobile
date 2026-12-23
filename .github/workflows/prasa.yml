@@ -34,5 +34,5 @@ jobs:
           endpoint="repos/$GITHUB_REPOSITORY/contents/feed.json"
           gh api "$endpoint?ref=prasowka" > entry.json
           jq -r '.content' entry.json | base64 --decode > old.json
-          if jq -e --slurp '.[0].items==.[1].items and (.[1].generated-.[0].generated)<3600000' old.json feed.json >/dev/null; then exit 0; fi
+          if jq -e --slurp '.[0].items==.[1].items and (.[1].generated-.[0].generated)<1800000' old.json feed.json >/dev/null; then exit 0; fi
           jq -n --arg sha "$(jq -r '.sha' entry.json)" --arg payload "$(base64 -w 0 feed.json)" '{message:"Odświeżenie nagłówków",branch:"prasowka",sha:$sha,content:$payload}' | gh api --method PUT "$endpoint" --input - --silent
