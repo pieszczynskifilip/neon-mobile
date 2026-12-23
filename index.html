@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#071014">
+<meta name="theme-color" content="#100e12">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="NEON">
@@ -132,12 +132,97 @@ a{color:inherit}
 }
 
 
+.marketTabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.marketTabs button{min-height:42px;font-size:11px;letter-spacing:.02em;font-weight:700}
+.marketTabs #trainTab,.ndxQuick{color:var(--cyan);background:#0b242c;border-color:#215461}
+.marketTabs #trainTab.active{background:var(--cyan);color:#08242b}
+.ndxQuick{grid-column:1/-1;font-size:14px}
+.ndxQuick small{font-size:12px}
+#ndxFrame{width:100%;height:780px;border:0;display:block;margin:10px 0;background:#071014}
+.marketTop{flex-wrap:wrap}
+.watchMeta small{display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.feedNotice{padding:10px 12px;font-size:13px;border-left:3px solid var(--warn);background:#101f24;color:var(--text);line-height:1.45}
+.hero p,.healthLine,.nowItem small,.marketTop p{font-size:13px;line-height:1.45}
+.nowItem>div:last-child{min-width:0}
+.nowItem b{overflow-wrap:anywhere}
+.marketTabs,.marketHero,.marketPane,.marketTop>div,.chartHead>div{min-width:0}
+#chartAssetMeta{white-space:normal;overflow-wrap:anywhere}
+.cardHead{flex-wrap:wrap;gap:4px}
+#top2{color:var(--cyan)}
+@media(max-width:370px){.hero,.marketHero,.card,.system,.quickPanel{padding:11px}.marketTabs button{font-size:10px}.watchRow summary{gap:4px}.watchPrice b{font-size:14px}.watchMeta small{font-size:10px}}
+/* Cytadela • NEON Mobile */
+:root{--bg:#100e12;--panel:#1b1416;--panel2:#161319;--line:#4e3930;--line2:#76543c;--cyan:#83dfe2;--text:#f2e5ce;--muted:#bcaea2;--good:#62ddbf;--warn:#edc27a;--bad:#fa827b;--dim:#a29080;--gold:#e5c48d;--serif:Georgia,'Times New Roman',serif}
+body{background:radial-gradient(ellipse at 75% -5%,#38161955,transparent 58vh),repeating-linear-gradient(115deg,#f3bd7903 0px,transparent 1px,transparent 4px),var(--bg);font-variant-numeric:tabular-nums}
+.wrap{padding-top:12px}
+.top{align-items:center;margin:5px 0 15px}
+.brand{font:600 23px var(--serif);display:flex;align-items:center;gap:8px;color:#f1d8a4;letter-spacing:.13em;text-shadow:0 2px 6px #000}
+.brand svg{height:41px;width:40px}
+.brand span{font:600 10px ui-monospace,monospace;letter-spacing:.19em;border-left:1px solid #735842;padding:4px 0 4px 9px}
+.meta{color:var(--muted);font:12px/1.3 system-ui}
+#clock{font:17px/1.2 var(--serif);color:var(--gold)}
+.hero,.marketHero,.card,.system,.captureBox,.quickPanel,.modal,.feedSetup,.regimeBox,.customChart,.note,.intelCard,.predItem,.watchGroup,.resultItem,.timeCell,.diagItem,.mw,.marketNote,.tvBox{
+background:linear-gradient(145deg,#38202369,transparent 54%),repeating-linear-gradient(53deg,#dfba8503 0px,transparent 1px,transparent 4px),linear-gradient(#1b1519,#120f13);border:1px solid #5c4333;border-radius:4px;box-shadow:inset 0 0 0 2px #100c10,0 6px 16px #0003}
+.hero,.marketHero{position:relative;padding:0 15px 14px;border:1px solid #a87d4c;box-shadow:inset 0 0 0 2px #100c10,inset 0 0 0 3px #553824,0 6px 24px #0006}
+.hero:after,.marketHero:after,.quickPanel:after{content:'';position:absolute;pointer-events:none;left:calc(50% - 5px);bottom:-5px;width:8px;height:8px;transform:rotate(45deg);background:#50222a;border:1px solid #c2995e;box-shadow:inset 0 0 0 2px #1c1317,0 0 0 1px #171114}
+.citadel{position:relative;isolation:isolate;min-height:clamp(124px,33vw,220px);margin:3px -12px 0;padding:16px 13px 10px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:#1a1212 url('./cytadela.webp') center right/cover no-repeat;border-bottom:1px solid #80603d}
+.citadel:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,10,13,.83),rgba(17,11,14,.32) 42%,transparent 71%),linear-gradient(0deg,#15111699,transparent 36%)}
+.citadel .eyebrow{font:600 10px/1.6 ui-monospace,monospace;letter-spacing:.12em;color:#93ecee;text-shadow:0 1px 5px #000}
+.hero h1,.marketTop h2{color:#ffebc1;font:500 clamp(26px,7vw,44px)/1.01 var(--serif);text-shadow:0 1px 7px #000;letter-spacing:-.02em;margin:6px 0;width:54%;max-width:365px}
+.citadel .marketTitle{font:500 clamp(24px,6.6vw,41px)/1.05 var(--serif);color:#ffebc1;text-shadow:0 2px 5px #000;margin:5px 0;width:55%}
+.hero #snapshotLine{font-size:12px;color:#dac5a7;margin:12px 0 0}
+.healthLine{margin-top:5px;font-size:12px}
+.dot{box-shadow:0 0 7px #edba6850;flex:none;width:6px;height:6px;border-radius:0;transform:rotate(45deg)}
+.nowGrid{gap:0;margin-top:11px;border-top:1px solid #47332d}
+.nowItem{background:none;border:0;border-bottom:1px solid #3c2b27;padding:10px 0;align-items:center;border-radius:0}
+.nowItem:last-child{border-bottom:0;padding-bottom:3px}
+.nowItem .n{color:var(--gold);font:500 13px var(--serif);border-radius:0;background:#1c1219;border:1px solid #73523b;box-shadow:inset 0 0 0 2px #130e10;transform:rotate(45deg);width:22px;height:22px;margin:0 6px}
+.nowItem .n span{transform:rotate(-45deg)}
+.nowItem:nth-child(2) .n{color:var(--cyan);border-color:#50716b;background:#102527}
+.nowItem b{font-size:13px;font-weight:650;letter-spacing:.035em}
+.nowItem small{font-size:12px}
+.sectionTitle{gap:10px}
+.sectionTitle h2,.marketToolbar h3,.groupTitle,.cardHead h3,.watchGroupTitle b{font:600 14px var(--serif);color:var(--gold);letter-spacing:.10em}
+.sectionTitle:before{content:'';background:#baa070;width:5px;height:5px;transform:rotate(45deg)}
+.sectionTitle h2{flex:1}
+.sectionTitle span{color:var(--muted)}
+.quickPanel{position:relative;padding:10px;gap:7px}
+.quick,.action,.marketTabs button,.nav button,.chartSwitch button,.feedSetup button,.detailBtns a,.captureRow button,.modal button,.noteBtns button,.inlineBtns button,.modalBtns button,.updateBar button,.badge,.diagItem,.watchIcon,.livePill,.feedBadge,.fieldStatus,.toast,.align{border-radius:3px}
+.quick,.marketTabs button,.nav button,.action,.chartSwitch button,.feedSetup button,.detailBtns a,.captureRow button,.modal button,.noteBtns button,.inlineBtns button,.modalBtns button,.updateBar button{background:linear-gradient(#261c20,#171317);color:#e4cfab;border:1px solid #594030;box-shadow:inset 0 1px #edbd8030,inset 0 -2px #0e0a0c}
+.quick{padding:10px 5px}
+.quick b{font:600 14px var(--serif);letter-spacing:.085em}
+.quick small{color:#bcaea2;font-size:12px;margin-top:4px}
+.quick.ndxQuick{position:relative;padding:14px 12px;border:1px solid #a47846;background:linear-gradient(90deg,#2c1015,#61232a 48%,#2c1015);box-shadow:inset 0 0 0 2px #210e10,inset 0 0 0 3px #825134}
+.quick.ndxQuick b{font-size:16px;color:#ffe1a3}
+.quick.ndxQuick small{color:#e9ccc0;font-size:11px;letter-spacing:0}
+.ndxQuick:before,.ndxQuick:after{position:absolute;content:'✦';top:calc(50% - 10px);color:var(--gold);font-size:16px;left:12px}
+.ndxQuick:after{left:auto;right:12px}
+.bottom{background:linear-gradient(0deg,#0f0b0ff7 74%,transparent);padding:10px 10px calc(7px + env(safe-area-inset-bottom))}
+.nav{padding:4px;gap:3px;background:#140f13;border:1px solid #805b3b;border-radius:5px;box-shadow:inset 0 0 0 2px #1d1415,0 0 18px #0009}
+.nav button{font:600 10px/1.2 system-ui;min-width:0;min-height:46px;padding:4px 0;border:1px solid transparent;color:#beac98;background:transparent;box-shadow:none}
+.nav button svg{display:block;width:18px;height:18px;margin:0 auto 4px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.nav button.active,.marketTabs button.active,.marketTabs #trainTab.active,.chartSwitch button.active,.action.primary,.feedSetup button:first-child,.detailBtns a.primary,.modalBtns .save,.captureRow button{background:linear-gradient(#143036,#0e2022);color:#94edf0;border-color:#457777;box-shadow:inset 0 1px #76ced035}
+.marketTop{padding:10px 0 0;gap:8px}
+.marketTop p{font-size:12px;color:var(--muted)}
+.marketTabs button{font-size:11px;min-height:40px}
+.marketTabs #trainTab{color:#ffe0a6;background:linear-gradient(#522226,#2b1517);border-color:#8f6039}
+#ndxFrame{background:#100f14}
+.marketWindows .mw,.timeCell,.watchDetail,.detailCell,.aiStrip,.predBox,.spark,.chartSvg,.field input,.captureBox textarea,.captureRow select,.modal textarea,.feedSetup input,.modal input,.toast,.updateBar,.field select{background:#141115;border-color:#594031;color:var(--text);border-radius:3px}
+.watchIcon{font:600 13px var(--serif);color:var(--gold);background:#30181e;border:1px solid #785139}
+.watchGroupTitle,.watchRow,.systemRow,.level,.noteTop{border-color:var(--line)}
+.watchMeta b,.chartHead b,.asset b{color:#f2dfba}
+.livePill,.feedBadge,.badge{background:#191317;border-color:#654835;font-size:10px}
+.feedNotice{background:#251a1b;color:#e3cda9}
+button:active{filter:brightness(1.3)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+@media(max-width:365px){.wrap{padding-inline:10px}.quick.ndxQuick small{max-width:84%;margin:4px auto 0}.nav button{font-size:9px}.hero h1{font-size:24px}.citadel .eyebrow{font-size:9px}.citadel{background-position:76% 50%}.nowItem b{font-size:12px}.marketTabs button{font-size:10px}}
+@media(min-width:650px){.hero h1,.citadel .marketTitle{max-width:45%}.citadel{padding-left:28px}.nowItem small,.hero #snapshotLine,.healthLine{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="brand">NEON <span>// MOBILE</span></div>
+    <div class="brand"><svg viewBox="0 0 42 46" aria-hidden="true"><path fill="#38151c" stroke="#d4ae6e" d="M5 8L14 12 21 3 28 12 37 8 34 29 21 43 8 29Z"/><path fill="#110e12" stroke="#b28751" d="M9 14L15 17 21 9 27 17 33 14 31 27 21 38 11 27Z"/><path d="M12 28V18L29 29V18M16 33V24M25 14V23" fill="none" stroke="#edcd91" stroke-width="1.7"/><path fill="#85f8f6" d="M21 16L24 23 21 31 18 23Z"/></svg>NEON <span>MOBILE</span></div>
     <div class="meta"><span id="clock">--:--</span><br><span id="date">--</span></div>
   </div>
 
@@ -145,22 +230,22 @@ a{color:inherit}
 
   <section id="view-home" class="view active">
     <section class="hero">
-      <div class="eyebrow">NEON // v3.0 TERMINAL</div>
-      <h1>System + własny terminal rynkowy.</h1>
+      <div class="citadel"><div class="eyebrow">TERMINAL // 3.1</div><h1>Rynek<br>i system</h1></div>
       <p id="snapshotLine">Ładowanie statusu…</p>
       <div class="healthLine"><span class="dot" id="healthDot"></span><span id="healthText">Sprawdzam system…</span></div>
       <div class="nowGrid">
-        <div class="nowItem"><div class="n">1</div><div><b id="top1">OPS</b><small id="top1s">—</small></div></div>
-        <div class="nowItem"><div class="n">2</div><div><b id="top2">MARKET</b><small id="top2s">—</small></div></div>
-        <div class="nowItem"><div class="n">3</div><div><b id="top3">RADAR</b><small id="top3s">—</small></div></div>
+        <div class="nowItem"><div class="n"><span>1</span></div><div><b id="top1">OPS</b><small id="top1s">—</small></div></div>
+        <div class="nowItem"><div class="n"><span>2</span></div><div><b id="top2">MARKET</b><small id="top2s">—</small></div></div>
+        <div class="nowItem"><div class="n"><span>3</span></div><div><b id="top3">RADAR</b><small id="top3s">—</small></div></div>
       </div>
     </section>
 
-    <div class="sectionTitle"><h2>QUICK</h2><span>1 tap</span></div>
+    <div class="sectionTitle"><h2>SKRÓTY</h2></div>
     <section class="quickPanel">
+      <button class="quick ndxQuick" data-training><b>TRENING NDX</b><small>10 sesji • Ty, M20 i M5</small></button>
       <button class="quick" data-open-slot="LOUNGE"><b>LOUNGE</b><small>low-cost chat</small></button>
       <button class="quick" data-open-slot="PRAWO_MAIN"><b>PRAWO</b><small>główny hub</small></button>
-      <button class="quick" data-go-view="market"><b>MARKET</b><small>live + AI desk</small></button>
+      <button class="quick" data-go-view="market"><b>MARKET</b><small>notowania i NDX</small></button>
       <button class="quick" data-open-slot="PANEL"><b>PANEL</b><small>główny cockpit</small></button>
     </section>
 
@@ -185,16 +270,17 @@ a{color:inherit}
 
   <section id="view-market" class="view">
     <section class="marketHero">
+      <div class="citadel"><div class="eyebrow">MARKET // 3.1</div><h2 class="marketTitle">Nasdaq‑100<br>i rynki</h2></div>
       <div class="marketTop">
         <div>
-          <div class="eyebrow">MARKET TERMINAL // DATA + NEON AI</div>
-          <h2>Watch first. Analysis second.</h2>
-          <p>Własna lista rynkowa: ceny, zmiany, breadth, leadership, Desk i Prediction Ledger w jednej warstwie.</p>
+          
+          <p id="ndxSchedule">Plan sesji NDX</p>
         </div>
         <span class="livePill" id="marketFeedState">LOADING</span>
       </div>
       <div class="marketTabs" id="marketTabs">
         <button class="active" data-market-pane="watch">WATCH</button>
+        <button data-market-pane="train" id="trainTab">TRENING NDX</button>
         <button data-market-pane="desk">DESK</button>
         <button data-market-pane="macro">MACRO</button>
         <button data-market-pane="pred">PRED</button>
@@ -202,7 +288,9 @@ a{color:inherit}
       </div>
     </section>
 
+    <section id="market-train" class="marketPane"><iframe id="ndxFrame" title="Trening historyczny Nasdaq-100" sandbox="allow-scripts allow-forms"></iframe><p id="trainHint" class="footerNote">Wczytuję ćwiczenie…</p></section>
     <section id="market-watch" class="marketPane active">
+      <p class="feedNotice" id="feedNotice" role="status">Sprawdzam źródło…</p>
       <div class="marketToolbar"><h3>CORE MACRO</h3><span><button id="marketRefreshBtn">↻ ODŚWIEŻ</button></span></div>
       <div class="watchGroup"><div class="watchGroupTitle"><b>CORE</b><span>kierunek rynku</span></div><div id="watchCore"></div></div>
       <div class="watchGroup"><div class="watchGroupTitle"><b>BREADTH / LEADERSHIP</b><span>czy ruch jest szeroki</span></div><div id="watchBreadth"></div></div>
@@ -277,7 +365,7 @@ a{color:inherit}
   </section>
 
   <section id="view-system" class="view">
-    <div class="sectionTitle"><h2>SYSTEM CONTROL</h2><span>v3.0</span></div>
+    <div class="sectionTitle"><h2>SYSTEM CONTROL</h2><span>v3.1</span></div>
     <section class="system">
       <div class="systemRow"><span>Status snapshot</span><span id="diagSnapshot">—</span></div>
       <div class="systemRow"><span>Private config</span><span id="diagLinks">—</span></div>
@@ -289,7 +377,7 @@ a{color:inherit}
     <div class="diag">
       <div class="diagItem"><b>Install mode</b><small id="diagStandalone">—</small></div>
       <div class="diagItem"><b>Storage</b><small id="diagStorage">—</small></div>
-      <div class="diagItem"><b>App version</b><small id="diagVersion">3.0.0</small></div>
+      <div class="diagItem"><b>App version</b><small id="diagVersion">3.1.0</small></div>
       <div class="diagItem"><b>Remote version</b><small id="diagRemoteVersion">—</small></div>
     </div>
 
@@ -313,11 +401,11 @@ a{color:inherit}
 
 <div class="bottom">
   <nav class="nav">
-    <button data-view="home" class="active">HOME</button>
-    <button data-view="market">MARKET</button>
-    <button data-view="capture">CAPTURE</button>
-    <button data-view="modules">MODULES</button>
-    <button data-view="system">SYSTEM</button>
+    <button data-view="home" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V9l4 2V4l5 4 5-4v7l4-2v10H3Zm7 0v-5l2-2 2 2v5"/></svg>HOME</button>
+    <button data-view="market"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v15m-2-9h4v5H3zM12 2v20M10 6h4v6h-4zM19 6v14m-2-9h4v6h-4z"/></svg>MARKET</button>
+    <button data-view="capture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l5-8 9-9 4-1-1 5-9 9-8 4Zm6-6 7-7m-6 13h11"/></svg>CAPTURE</button>
+    <button data-view="modules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5-9 5-9-5zm-9 10 9 5 9-5M3 17l9 5 9-5"/></svg>MODULES</button>
+    <button data-view="system"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 5 6 2-2 6-7 7-7-7-2-6 6-2zM12 8l3 4-3 4-3-4z"/></svg>SYSTEM</button>
   </nav>
 </div>
 
@@ -342,7 +430,7 @@ a{color:inherit}
 <div class="toast" id="toast"></div>
 
 <script>
-const APP_VERSION='3.0.0';
+const APP_VERSION='3.1.0';
 const STORAGE_KEY='neon_config_v1';
 const NOTES_KEY='neon_capture_v1';
 
@@ -371,6 +459,7 @@ function toast(msg){
   clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),2400);
 }
 function tick(){
+  planView();
   const n=new Date();
   $('clock').textContent=n.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});
   $('date').textContent=n.toLocaleDateString('pl-PL',{weekday:'short',day:'2-digit',month:'2-digit'});
@@ -407,67 +496,125 @@ function openSlot(slot){
   if(!u){ openLinks(slot); return; }
   location.href=u;
 }
+// NDX cash regular session. Published exceptions for 2026–27.
+// https://www.nasdaq.com/market-activity/stock-market-holiday-schedule
+const closedDays=new Set('2026-01-01 2026-01-19 2026-02-16 2026-04-03 2026-05-25 2026-06-19 2026-07-03 2026-09-07 2026-11-26 2026-12-25 2027-01-01 2027-01-18 2027-02-15 2027-03-26 2027-05-31 2027-06-18 2027-07-05 2027-09-06 2027-11-25 2027-12-24'.split(' '));
+const shortDays=new Set(['2026-11-27','2026-12-24','2027-11-26']);
+const nyTime=new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const plClock=new Intl.DateTimeFormat('pl-PL',{timeZone:'Europe/Warsaw',hour:'2-digit',minute:'2-digit'});
+const plDate=new Intl.DateTimeFormat('pl-PL',{timeZone:'Europe/Warsaw',year:'numeric',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+function nyParts(time){return Object.fromEntries(nyTime.formatToParts(time).map(p=>[p.type,p.value]))}
+function ndxPlan(time=Date.now()){
+  const p=nyParts(time), day=[p.year,p.month,p.day].join('-'), t=Date.parse(day+'T12:00:00Z');
+  if(+p.year<2026||+p.year>2027)return ['POZA KALENDARZEM','Sprawdź godziny na stronie Nasdaq.'];
+  const mins=Number(p.hour)*60+Number(p.minute);
+  const closed=d=>closedDays.has(d)||!(new Date(d+'T12:00:00Z').getUTCDay()%6);
+  function timePL(d,m){
+    const midday=Date.parse(d+'T12:00:00Z');
+    return plClock.format(midday+(m-Number(nyParts(midday).hour)*60)*60000);
+  }
+  const short=shortDays.has(day), end=short?780:960;
+  if(closed(day)||mins>=end){
+    let d=day;
+    for(let i=1;i<=8;i++){
+      d=new Date(t+i*86400000).toISOString().slice(0,10);
+      if(d>'2027-12-31')return ['PO SESJI','Kolejna sesja poza kalendarzem.'];
+      if(!closed(d))break;
+    }
+    const label=closed(day)?(closedDays.has(day)?'ŚWIĘTO':'WEEKEND'):'PO SESJI';
+    return [label,'Następne otwarcie '+d.slice(5).split('-').reverse().join('.')+' o '+timePL(d,570)+' PL'];
+  }
+  return [mins<570?'PRZED SESJĄ':'W GODZINACH SESJI',timePL(day,570)+'–'+timePL(day,end)+' PL'+(short?' • krótsza sesja':'')];
+}
+function ageMs(ts){
+  if(typeof ts!=='string'||!/(?:Z|[+-]\d\d:?\d\d)$/i.test(ts))return Infinity;
+  const delta=Date.now()-Date.parse(ts);
+  return Number.isFinite(delta)&&delta>=0?delta:Infinity;
+}
 function ageText(iso){
-  if(!iso)return 'MANUAL';
-  const ms=Math.max(0,Date.now()-new Date(iso).getTime()),m=Math.floor(ms/60000);
-  if(m<2)return 'NOW'; if(m<60)return `${m}m`; const h=Math.floor(m/60); if(h<24)return `${h}h`; return `${Math.floor(h/24)}d`;
+  const ms=ageMs(iso);
+  if(!Number.isFinite(ms))return 'brak daty';
+  const m=Math.floor(ms/60000);
+  if(m<1)return '<1 min';
+  if(m<60)return m+' min';
+  if(m<1440)return Math.floor(m/60)+' godz.';
+  return Math.floor(m/1440)+' dni';
 }
-function freshness(m){
-  if(m.state==='MANUAL')return {txt:'MANUAL',cls:''};
-  if(m.state==='READY')return {txt:'READY',cls:'good'};
-  if(m.state==='WEEKEND')return {txt:'WEEKEND',cls:'warn'};
-  if(m.state==='PARTIAL')return {txt:`PARTIAL · ${ageText(m.last_run)}`,cls:'warn'};
-  const h=m.last_run?(Date.now()-new Date(m.last_run))/3600000:999;
-  if(h<=3)return {txt:`FRESH · ${ageText(m.last_run)}`,cls:'good'};
-  if(h<=12)return {txt:`AGED · ${ageText(m.last_run)}`,cls:'warn'};
-  return {txt:`STALE · ${ageText(m.last_run)}`,cls:'bad'};
+function stamp(ts){return Number.isFinite(ageMs(ts))?plDate.format(new Date(ts))+' PL':'brak potwierdzonej daty'}
+function planView(){
+  const [phase,detail]=ndxPlan();
+  $('top2').textContent='NDX · '+phase;
+  $('top2s').textContent=detail+' · plan giełdy';
+  $('ndxSchedule').textContent='Plan NDX • '+phase+' • '+detail;
 }
-function fmtNext(iso){
-  if(!iso)return '';
-  return new Date(iso).toLocaleString('pl-PL',{weekday:'short',hour:'2-digit',minute:'2-digit'});
+function freshness(m,archived){
+  if(archived)return {txt:'BRAK DANYCH',cls:'warn',hide:true};
+  if(m.state==='MANUAL')return {txt:'RĘCZNIE',cls:''};
+  const h=ageMs(m.last_run)/3600000;
+  if(h>12)return {txt:Number.isFinite(h)?'ARCHIWUM':'BRAK DATY',cls:'warn',hide:true};
+  if(m.state==='WEEKEND')return {txt:'PLAN NDX',cls:'',hide:true};
+  if(m.state==='PARTIAL')return {txt:'CZĘŚCIOWE · '+ageText(m.last_run),cls:'warn'};
+  if(!['OK','READY','PASS'].includes(m.state))return {txt:'DO WERYFIKACJI',cls:'warn'};
+  return {txt:ageText(m.last_run),cls:h<=3?'good':'warn'};
 }
-function moduleCard(name,m){
-  const f=freshness(m),slot=slotForModule(name),cfg=getConfig(),has=!!normalizeUrl(cfg.links[slot]),next=fmtNext(m.next_expected);
+function escapeHTML(v){return String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')}
+function moduleCard(name,m,f){
+  const slot=slotForModule(name),has=!!normalizeUrl(getConfig().links[slot]);
+  const next=Date.parse(m.next_expected)>Date.now()?stampFuture(m.next_expected):'';
+  const line=f.hide?'Brak bieżącego raportu':m.headline;
+  const detail=f.hide?(Number.isFinite(ageMs(m.last_run))?'Ostatni wpis • '+stamp(m.last_run):'Sprawdź w swoim czacie.'):[m.detail,next].filter(Boolean).join(' · ');
+  let source='';
+  try{const u=new URL(m.source_url);if(u.protocol==='https:')source='<a class="action" href="'+escapeHTML(u.href)+'" target="_blank" rel="noopener noreferrer">ŹRÓDŁO</a>'}catch{}
   return `<article class="card">
-    <div class="cardHead"><h3>${name}</h3><span class="badge ${f.cls}">${f.txt}</span></div>
-    <div class="headline">${m.headline||'—'}</div>
-    <div class="sub">${m.detail||''}${next?`<br>Następny: ${next}`:''}</div>
+    <div class="cardHead"><h3>${name}</h3><span class="badge ${f.cls}">${escapeHTML(f.txt)}</span></div>
+    <div class="headline">${escapeHTML(line||'—')}</div>
+    <div class="sub">${escapeHTML(detail)}</div>
     <div class="cardActions">
-      <button class="action primary" onclick="openSlot('${slot}')">${has?'OTWÓRZ CZAT':'USTAW CZAT'}</button>
-      <a class="action" href="${m.source_url||'#'}" target="_blank" rel="noopener">ŹRÓDŁO</a>
+      <button class="action primary" data-slot="${slot}">${has?'OTWÓRZ CZAT':'USTAW CZAT'}</button>
+      ${name==='MARKET'?'<button class="action" data-training>NDX</button>':source}
     </div>
   </article>`;
 }
+function stampFuture(iso){return plDate.format(new Date(iso))+' PL'}
 function renderStatus(data){
   STATUS=data;
-  const snap=new Date(data.snapshot_at);
-  $('snapshotLine').textContent=`Snapshot ${snap.toLocaleString('pl-PL',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} · freshness liczony teraz`;
-  const mods=data.modules;
-  $('moduleGrid').innerHTML=MODULES.map(k=>moduleCard(k,mods[k])).join('');
-  $('moduleGrid2').innerHTML=$('moduleGrid').innerHTML;
-  const ops=freshness(mods.OPS),market=freshness(mods.MARKET),radar=freshness(mods.RADAR);
-  $('top1').textContent=`OPS · ${ops.txt}`;$('top1s').textContent=mods.OPS.headline;
-  $('top2').textContent=`MARKET · ${market.txt}`;$('top2s').textContent=mods.MARKET.headline;
-  $('top3').textContent=`RADAR · ${radar.txt}`;$('top3s').textContent=mods.RADAR.headline;
-  $('systemStamp').textContent='v'+data.version;
-  const s=data.system||{};$('sysAuto').textContent=s.automations||'—';$('sysExp').textContent=s.experiments||'—';$('sysDelivery').textContent=s.delivery||'—';$('sysWrite').textContent=s.writeback||'—';$('sysSync').textContent=s.sync_mode||'—';
-  const problems=MODULES.filter(k=>['bad','warn'].includes(freshness(mods[k]).cls)).length;
-  $('healthText').textContent=problems?`${problems} moduły wymagają uwagi / weryfikacji`:'System bez widocznych problemów';
-  $('healthDot').style.background=problems?'var(--warn)':'var(--good)';
-  const mw=data.market_windows||{};
-  $('marketWindows').innerHTML=['10:00','14:00','17:30','20:00'].map(k=>{const x=mw[k]||{};return `<div class="mw"><b>${k}</b><small>${x.state||'—'}${x.last?` · ${ageText(x.last)}`:''}</small></div>`}).join('');
-  $('diagSnapshot').textContent=snap.toLocaleString('pl-PL');
+  const date=data?.snapshot_at, mods=data?.modules||{};
+  const archive=!data||ageMs(date)>12*3600000;
+  const at=stamp(date);
+  $('snapshotLine').textContent=!data?'Status modułów jest niedostępny.':(archive?'Archiwum modułów • ':'Status modułów • ')+at;
+  $('diagSnapshot').textContent=at;
+  const checks=Object.fromEntries(MODULES.map(k=>[k,freshness(mods[k]||{},archive)]));
+  for(const id of ['moduleGrid','moduleGrid2']){
+    $(id).innerHTML=MODULES.map(k=>moduleCard(k,mods[k]||{},checks[k])).join('');
+  }
+  const problems=MODULES.filter(k=>checks[k].cls==='warn').length;
+  $('healthText').textContent=archive?'Brak aktualnych statusów modułów. Plan NDX działa niezależnie.':problems?'Do sprawdzenia • '+problems+' z '+MODULES.length:'Statusy w granicach świeżości';
+  $('healthDot').style.background=archive||problems?'var(--warn)':'var(--good)';
+  for(const [i,k] of [[1,'OPS'],[3,'RADAR']]){
+    $('top'+i).textContent=k+' · '+checks[k].txt;
+    $('top'+i+'s').textContent=checks[k].hide?(Number.isFinite(ageMs(mods[k]?.last_run))?'Ostatni wpis • '+stamp(mods[k].last_run):'Brak daty wykonania'):(mods[k]?.headline||'—');
+  }
+  planView();
+  $('systemStamp').textContent=archive?'Brak aktualnego raportu':'Raport • '+at;
+  const s=archive?{}:data.system||{};
+  for(const [id,k] of Object.entries({sysAuto:'automations',sysExp:'experiments',sysDelivery:'delivery',sysWrite:'writeback',sysSync:'sync_mode'}))$(id).textContent=s[k]??'—';
+  const windows=archive?{}:data.market_windows||{};
+  $('marketWindows').innerHTML=['10:00','14:00','17:30','20:00'].map(k=>{
+    const w=windows[k];
+    return `<div class="mw"><b>${k}</b><small>${w&&ageMs(w.last)<12*3600000?escapeHTML(w.state)+' · '+ageText(w.last):'Brak danych'}</small></div>`;
+  }).join('');
   updateDiagnostics();
 }
+let statusRequest=0;
 async function loadStatus(){
+  const id=++statusRequest;
   try{
-    const r=await fetch(`status.json?t=${Date.now()}`,{cache:'no-store'}); if(!r.ok)throw 0;
-    renderStatus(await r.json());
-  }catch(e){
-    $('snapshotLine').textContent='STATUS UNAVAILABLE · użyj linków modułów';
-    $('healthText').textContent='Nie udało się pobrać status.json';
-    $('healthDot').style.background='var(--bad)';
-  }
+    const r=await fetch('status.json?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw Error();
+    const d=await r.json();
+    if(!d?.modules||typeof d.modules!=='object')throw Error();
+    if(id===statusRequest)renderStatus(d);
+  }catch{if(id===statusRequest)renderStatus(null)}
 }
 function renderLinkFields(focus){
   const cfg=getConfig();
@@ -520,6 +667,7 @@ function saveCapture(){
   const n=getNotes();n.unshift({id:String(Date.now()),ts:new Date().toISOString(),category:$('captureCategory').value,text:t});setNotes(n);$('captureText').value='';toast('✓ ZAPISANO LOKALNIE');
 }
 function showView(name){
+  if(name==='market' && !document.querySelector('#view-market.active'))loadMarketIntel(false);
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));
   document.querySelectorAll('.nav button[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name));
   scrollTo({top:0,behavior:'smooth'});
@@ -572,20 +720,17 @@ let MARKET_INTEL=null;
 let marketLoadTimer=null;
 let activeChartAsset='US100';
 
-function marketAgeLabel(iso){
-  if(!iso)return 'BRAK DATY';
-  const ms=Math.max(0,Date.now()-new Date(iso).getTime()),m=Math.floor(ms/60000);
-  if(m<1)return 'NOW'; if(m<60)return `${m}m`; const h=Math.floor(m/60); if(h<24)return `${h}h`; return `${Math.floor(h/24)}d`;
-}
+function marketAgeLabel(iso){return ageText(iso)}
 function getMarketFeedUrl(){return localStorage.getItem(MARKET_FEED_KEY)||''}
 function setMarketFeedUrl(v){if(v)localStorage.setItem(MARKET_FEED_KEY,v);else localStorage.removeItem(MARKET_FEED_KEY)}
 function isAppsScriptUrl(v){try{const u=new URL(v);return u.protocol==='https:'&&(u.hostname==='script.google.com'||u.hostname.endsWith('.googleusercontent.com'))}catch(e){return false}}
 function safeText(v){return (v===null||v===undefined||v==='')?'—':String(v)}
 function smartNum(v){
+  if(v==null||v==="")return "—";
   const n=Number(v);if(!Number.isFinite(n))return '—';const a=Math.abs(n),d=a>=100?2:a>=10?2:3;
   return n.toLocaleString('pl-PL',{minimumFractionDigits:d,maximumFractionDigits:d});
 }
-function signed(v,d=2,suffix=''){const n=Number(v);if(!Number.isFinite(n))return '—';return `${n>0?'+':''}${n.toLocaleString('pl-PL',{minimumFractionDigits:d,maximumFractionDigits:d})}${suffix}`}
+function signed(v,d=2,suffix=''){if(v==null||v==='')return '—';const n=Number(v);if(!Number.isFinite(n))return '—';return `${n>0?'+':''}${n.toLocaleString('pl-PL',{minimumFractionDigits:d,maximumFractionDigits:d})}${suffix}`}
 function directionClass(v){const n=Number(v);return n>0.0001?'up':n<-0.0001?'down':'flat'}
 function iconText(asset){return ({US100:'NQ',DXY:'$',US10Y:'10Y',WTI:'WTI',GOLD:'AU',VIX:'VIX',QQQ:'Q',SMH:'SMH',IWM:'IWM',RSP:'RSP',QQQE:'EQ',NVDA:'NV',MSFT:'MS',AVGO:'AV',META:'M',AAPL:'A',AMZN:'AM',GOOGL:'G',TSLA:'T'})[asset]||asset.slice(0,3)}
 function marketName(asset,q){return ({US100:'NASDAQ-100',DXY:'U.S. Dollar Index',US10Y:'U.S. 10Y Yield',WTI:'WTI Crude Oil',GOLD:'Gold Futures',VIX:'CBOE VIX'})[asset]||q?.name||asset}
@@ -600,8 +745,8 @@ function svgSpark(series){
 function quoteRow(asset,q,intel){
   q=q||{};intel=intel||{};const cls=directionClass(q.change_pct),delta=q.delta_since_desk_pct;
   const deltaText=Number.isFinite(Number(delta))?`od Desk ${signed(delta,2,'%')}`:'brak desk delta',ai=CORE_ASSETS.includes(asset);
-  const bias=ai?safeText(intel.bias):'',align=ai?safeText(q.price_alignment||intel.price_alignment):'',state=q.market_state||'—';
-  const ts=q.timestamp?new Date(q.timestamp).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'}):'—';
+  const bias=ai?safeText(intel.bias):'',align=ai?safeText(q.price_alignment||intel.price_alignment):'',state=quoteLabel(q);
+  const ts=stamp(q.timestamp);
   const links=CHART_LINKS[asset]||{tv:`https://www.tradingview.com/search/?query=${encodeURIComponent(asset)}`,src:q.source_url||'#'};
   return `<details class="watchRow"><summary>
     <div class="watchIcon">${iconText(asset)}</div>
@@ -631,7 +776,7 @@ function intelCard(asset,x){
 }
 function renderChart(asset){
   activeChartAsset=asset;const q=MARKET_INTEL?.quotes?.[asset]||{};
-  $('chartAssetName').textContent=asset;$('chartAssetMeta').textContent=marketName(asset,q);$('chartAssetPrice').textContent=smartNum(q.price);
+  $('chartAssetName').textContent=asset;$('chartAssetMeta').textContent=marketName(asset,q)+' · '+quoteLabel(q)+' · '+stamp(q.timestamp);$('chartAssetPrice').textContent=smartNum(q.price);
   $('chartAssetChange').textContent=`${signed(q.change,2)} · ${signed(q.change_pct,2,'%')}`;$('chartAssetChange').className=directionClass(q.change_pct);
   const series=(q.series||[]).map(x=>Array.isArray(x)?{t:Number(x[0]),v:Number(x[1])}:{t:Number(x.t),v:Number(x.close)}).filter(x=>Number.isFinite(x.v));
   const svg=$('marketSvg');svg.innerHTML='';
@@ -647,23 +792,74 @@ function renderChart(asset){
 function renderPredictions(d){
   const arr=d.active_predictions||[];$('activePredictions').innerHTML=arr.length?arr.map(p=>`<div class="predItem"><div class="predItemTop"><b>${safeText(p.asset)} · ${safeText(p.direction)}</b><span>ACTIVE</span></div><p>${safeText(p.thesis)}<br><strong>Horyzont:</strong> ${safeText(p.horizon)}${p.probability?` · <strong>P:</strong> ${safeText(p.probability)}`:''}</p></div>`).join(''):'<div class="footerNote">Brak aktywnej kwalifikującej prognozy z niewygasłym horyzontem.</div>';
 }
-function renderMarketIntel(d,mode){
-  MARKET_INTEL=d;try{localStorage.setItem(MARKET_CACHE_KEY,JSON.stringify(d))}catch(e){}
-  const hasQuotes=d.quotes&&Object.values(d.quotes).some(q=>Number.isFinite(Number(q?.price)));
-  $('marketFeedState').textContent=mode==='remote'?(hasQuotes?'LIVE BRIDGE':'BRIDGE v2'):'CACHE';
-  $('intelFeedBadge').textContent=mode==='remote'?'LIVE BRIDGE':'CACHE';$('intelFeedBadge').className='feedBadge '+(mode==='remote'?'live':'snap');
-  const generated=d.generated_at||d.snapshot_at;$('intelFreshness').textContent=generated?`${marketAgeLabel(generated)} old`:'—';
-  $('marketRegime').textContent=safeText(d.regime?.label||d.regime);$('marketRegimeMeta').textContent=safeText(d.regime?.note||d.latest_report?.summary||`Feed: ${mode}`);
+// The age of a quote belongs to that instrument, not to the HTTP response.
+function priced(q){return q?.price!==null && q?.price!=='' && Number.isFinite(Number(q?.price))}
+function isRecent(q){return priced(q)&&!q.stale&&ageMs(q.timestamp)<=15*60000}
+function quoteLabel(q){
+  if(!priced(q))return 'BRAK CENY';
+  if(!Number.isFinite(ageMs(q.timestamp)))return 'BRAK DATY';
+  return isRecent(q)?ageText(q.timestamp):'ARCHIWUM · '+ageText(q.timestamp);
+}
+function activePrediction(p){
+  const expires=p?.expires_at||p?.valid_until||p?.horizon_end||p?.horizon;
+  return p?.active!==false&&typeof expires==='string'&&/(?:Z|[+-]\d\d:?\d\d)$/i.test(expires)&&Date.parse(expires)>Date.now();
+}
+function renderMarketIntel(raw,mode){
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('format');
+  const generated=raw.generated_at||raw.snapshot_at;
+  const report=raw.latest_report?.executed_at||generated;
+  const recent=mode==='remote'&&raw.mode!=='snapshot'&&ageMs(generated)<12*3600000&&ageMs(report)<12*3600000;
+  const d={...raw,quotes:{},assets:{},active_predictions:[],desk_windows:recent?raw.desk_windows:{},track_record:recent?raw.track_record:[]};
+  const known=[...CORE_ASSETS,...BREADTH_ASSETS,...LEADER_ASSETS];
+  for(const key of known){
+    const q=raw.quotes?.[key];
+    if(q&&priced(q)){
+      d.quotes[key]={...q};
+      if(!isRecent(q)||mode!=='remote'||raw.mode==='snapshot'){
+        Object.assign(d.quotes[key],{stale:true,price_alignment:'—',delta_since_desk_pct:undefined});
+      }
+    }
+    const a=raw.assets?.[key];
+    if(!a||!recent||a.stale||(a.updated_at&&ageMs(a.updated_at)>12*3600000))continue;
+    const p=a.prediction||{};
+    d.assets[key]={...a,prediction:{...p,active:!!p.active&&activePrediction(p)}};
+  }
+  if(recent&&Array.isArray(raw.active_predictions))d.active_predictions=raw.active_predictions.filter(activePrediction);
+  const quotes=Object.values(d.quotes),fresh=quotes.filter(isRecent);
+  const summary=mode==='error'?'BRAK DANYCH':mode==='cache'?'PAMIĘĆ':mode==='snapshot'||raw.mode==='snapshot'?'ARCHIWUM':fresh.length?'FEED · '+fresh.length+'/'+quotes.length:quotes.length?'BRAK ŚWIEŻYCH CEN':recent?'TYLKO DESK':'BRAK ŚWIEŻYCH DANYCH';
+  MARKET_INTEL=d;
+  $('marketFeedState').textContent=summary;
+  $('marketFeedState').style.color=fresh.length?'var(--cyan)':'var(--warn)';
+  $('intelFeedBadge').textContent=recent?'DESK':'ARCHIWUM';
+  $('intelFeedBadge').className='feedBadge '+(recent?'live':'snap');
+  $('intelFreshness').textContent=stamp(report);
+  $('marketRegime').textContent=recent?safeText(d.regime?.label||d.regime):'Brak bieżącej analizy';
+  $('marketRegimeMeta').textContent=recent?safeText(d.regime?.note||d.latest_report?.summary):'Ostatni raport • '+stamp(report);
+  const reason=mode==='error'?'Brak połączenia ze źródłem.':mode==='cache'?'Ostatni odczyt z pamięci urządzenia.':mode==='snapshot'?'Wbudowane archiwum.':'Odpowiedź źródła.';
+  const quoteInfo=quotes.length?'Ceny z ostatnich 15 min • '+fresh.length+' z '+quotes.length+'. Sprawdź datę instrumentu.':'Brak cen. Sprawdź źródło w SYSTEM.';
+  $('feedNotice').textContent=reason+' '+quoteInfo;
+  $('quoteStamp').textContent='Dane • '+stamp(generated)+' · Notowania mogą być opóźnione.';
   renderWatchGroup('watchCore',CORE_ASSETS,d);renderWatchGroup('watchBreadth',BREADTH_ASSETS,d);renderWatchGroup('watchLeaders',LEADER_ASSETS,d);
-  const qts=d.quote_generated_at||generated;$('quoteStamp').textContent=hasQuotes?`Feed: ${safeText(d.quote_source||'public market feed')} · ${qts?new Date(qts).toLocaleString('pl-PL'):''} · dane informacyjne / mogą być opóźnione`:'Brak raw quotes: zaktualizuj prywatny Bridge do v3. Intelligence nadal działa.';
-  const intel=d.assets||{};$('intelGrid').innerHTML=['US100','DXY','US10Y','WTI','GOLD','VIX'].map(a=>intelCard(a,intel[a])).join('');
-  const dw=d.desk_windows||{};$('deskTimeline').innerHTML=['10:00','14:00','17:30','20:00'].map(k=>{const x=dw[k]||{};return `<div class="timeCell"><b>${k}</b><span>${safeText(x.state||x.status)}<br>${x.last?marketAgeLabel(x.last)+' old':'—'}</span></div>`}).join('');
-  const tr=d.track_record||[];$('trackRecord').innerHTML=tr.length?tr.slice(0,6).map(x=>`<div class="resultItem"><b>${safeText(x.asset)} · ${safeText(x.result)}</b><span>${safeText(x.observation)}</span></div>`).join(''):'<div class="footerNote">Brak świeżych rozliczeń w feedzie.</div>';
+  $('intelGrid').innerHTML=CORE_ASSETS.map(a=>d.assets[a]?intelCard(a,d.assets[a]):'').join('');
+  const dw=d.desk_windows||{};
+  $('deskTimeline').innerHTML=['10:00','14:00','17:30','20:00'].map(k=>{
+    const x=dw[k];
+    return '<div class="timeCell"><b>'+k+'</b><span>'+(x&&ageMs(x.last)<12*3600000?escapeHTML(x.state||x.status)+'<br>'+ageText(x.last):'—')+'</span></div>';
+  }).join('');
+  const tr=Array.isArray(d.track_record)?d.track_record:[];
+  $('trackRecord').innerHTML=tr.length?tr.slice(0,6).map(x=>'<div class="resultItem"><b>'+escapeHTML(x.asset)+' · '+escapeHTML(x.result)+'</b><span>'+escapeHTML(x.observation)+'</span></div>').join(''):'<div class="footerNote">Brak świeżych rozliczeń.</div>';
   renderPredictions(d);renderChart(activeChartAsset);
+  if(mode==='remote'&&(fresh.length||recent))try{localStorage.setItem(MARKET_CACHE_KEY,JSON.stringify(raw))}catch{}
+  return summary;
 }
 async function loadMarketFallback(){
-  try{const cached=JSON.parse(localStorage.getItem(MARKET_CACHE_KEY)||'null');if(cached)return cached}catch(e){}
-  const r=await fetch(`market-intel.json?t=${Date.now()}`,{cache:'no-store'});if(!r.ok)throw 0;return await r.json();
+  try{
+    const cached=JSON.parse(localStorage.getItem(MARKET_CACHE_KEY)||'null');
+    if(cached&&typeof cached==='object'&&cached.mode!=='snapshot'&&(cached.assets||cached.quotes))return [cached,'cache'];
+  }catch{}
+  const r=await fetch('market-intel.json?t='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw Error();
+  return [await r.json(),'snapshot'];
 }
 function loadMarketRemote(url,timeout=10000){
   return new Promise((resolve,reject)=>{const cb='NEON_MARKET_CB_'+Date.now();let done=false;
@@ -671,10 +867,28 @@ function loadMarketRemote(url,timeout=10000){
     window[cb]=(data)=>finish(resolve,data);const script=document.createElement('script');const sep=url.includes('?')?'&':'?';script.src=url+sep+'prefix='+cb+'&t='+Date.now();script.onerror=()=>finish(reject,new Error('feed'));document.body.appendChild(script);const to=setTimeout(()=>finish(reject,new Error('timeout')),timeout);
   });
 }
+let activeFetch=0;
 async function loadMarketIntel(showToast=false){
-  const url=getMarketFeedUrl();
-  try{if(url&&isAppsScriptUrl(url)){const d=await loadMarketRemote(url);renderMarketIntel(d,'remote');if(showToast)toast(d.quotes?'✓ FEED v3 DZIAŁA':'Bridge działa, ale wymaga kodu v3');return}}catch(e){if(showToast)toast('Bridge niedostępny — używam cache')}
-  try{renderMarketIntel(await loadMarketFallback(),'cache')}catch(e){$('marketFeedState').textContent='FEED ERROR'}
+  const request=++activeFetch, url=getMarketFeedUrl();
+  let label;
+  if(url&&isAppsScriptUrl(url)){
+    try{
+      const data=await loadMarketRemote(url);
+      if(request!==activeFetch||url!==getMarketFeedUrl())return;
+      label=renderMarketIntel(data,'remote');
+    }catch{}
+  }
+  if(!label){
+    try{
+      const fallback=await loadMarketFallback();
+      if(request!==activeFetch)return;
+      label=renderMarketIntel(...fallback);
+    }catch{
+      if(request!==activeFetch)return;
+      label=renderMarketIntel({},'error');
+    }
+  }
+  if(showToast)toast(label);
 }
 function initMarketCalendar(){
   const el=$('tvCalendar');if(!el)return;el.innerHTML='';const outer=document.createElement('div');outer.className='tradingview-widget-container';outer.style.height='100%';outer.style.width='100%';
@@ -685,12 +899,40 @@ function initMarketCalendar(){
 function initMarketSettings(){
   $('marketFeedUrl').value=getMarketFeedUrl();
   $('saveMarketFeed').addEventListener('click',()=>{const v=$('marketFeedUrl').value.trim();if(v&&!isAppsScriptUrl(v))return toast('Wklej URL Google Apps Script /exec');setMarketFeedUrl(v);toast(v?'✓ FEED ZAPISANY':'Ustawiono cache/snapshot');loadMarketIntel(true)});
-  $('testMarketFeed').addEventListener('click',async()=>{const v=$('marketFeedUrl').value.trim();if(!isAppsScriptUrl(v))return toast('Brak poprawnego URL /exec');try{const d=await loadMarketRemote(v);renderMarketIntel(d,'remote');toast(d.quotes?'✓ BRIDGE v3 + QUOTES OK':'Bridge odpowiada, ale jeszcze bez quotes v3')}catch(e){toast('Feed nie odpowiada')}});
+  $('testMarketFeed').addEventListener('click',async()=>{const v=$('marketFeedUrl').value.trim();if(!isAppsScriptUrl(v))return toast('Brak poprawnego URL /exec');try{const d=await loadMarketRemote(v);toast(renderMarketIntel(d,'remote'))}catch(e){toast('Feed nie odpowiada')}});
   $('clearMarketFeed').addEventListener('click',()=>{$('marketFeedUrl').value='';setMarketFeedUrl('');loadMarketIntel();toast('Tryb cache/snapshot')});
 }
-function setMarketPane(name){document.querySelectorAll('.marketPane').forEach(p=>p.classList.toggle('active',p.id==='market-'+name));document.querySelectorAll('#marketTabs button').forEach(b=>b.classList.toggle('active',b.dataset.marketPane===name));if(name==='chart')renderChart(activeChartAsset)}
+function setMarketPane(name){if(name==='train')startTraining();document.querySelectorAll('.marketPane').forEach(p=>p.classList.toggle('active',p.id==='market-'+name));document.querySelectorAll('#marketTabs button').forEach(b=>b.classList.toggle('active',b.dataset.marketPane===name));if(name==='chart')renderChart(activeChartAsset)}
 function startMarketTimer(){clearInterval(marketLoadTimer);marketLoadTimer=setInterval(()=>{if(!document.hidden&&document.querySelector('#view-market.active'))loadMarketIntel(false)},60000)}
 
+
+const ndxFrame=$('ndxFrame');
+let trainingLoaded=false;
+let loadingTraining=false;
+async function startTraining(){
+  if(trainingLoaded||loadingTraining)return;
+  loadingTraining=true;
+  try{
+    const r=await fetch('trening.html?v='+APP_VERSION);
+    if(!r.ok)throw Error();
+    const documentText=await r.text();
+    if(!documentText.includes('NEON_TRAIN_HEIGHT'))throw Error();
+    ndxFrame.srcdoc=documentText;
+  }catch{
+    $('trainHint').textContent='Brak ćwiczenia. Połącz się z siecią i dotknij ponownie zakładki TRENING NDX.';
+  }finally{loadingTraining=false}
+}
+window.addEventListener('message',e=>{
+  if(e.source!==ndxFrame.contentWindow||e.data?.type!=='NEON_TRAIN_HEIGHT'||!Number.isFinite(e.data.height)||e.data.height<=0)return;
+  ndxFrame.style.height=Math.min(4500,Math.ceil(e.data.height)+6)+'px';
+  trainingLoaded=true;
+  $('trainHint').hidden=true;
+});
+document.addEventListener('click',e=>{
+  const slot=e.target.closest('[data-slot]');
+  if(slot)openSlot(slot.dataset.slot);
+  if(e.target.closest('[data-training]')){showView('market');setMarketPane('train')}
+});
 
 tick();setInterval(tick,30000);
 loadStatus();setInterval(loadStatus,60000);
@@ -716,7 +958,7 @@ initMarketCalendar();
 initMarketSettings();
 loadMarketIntel();
 startMarketTimer();
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&document.querySelector('#view-market.active'))loadMarketIntel(false)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();loadStatus();if(document.querySelector('#view-market.active'))loadMarketIntel(false)}});
 
 $('applyUpdate').addEventListener('click',async()=>{await swReg?.update();location.reload()});
 

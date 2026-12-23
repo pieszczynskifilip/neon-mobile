@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>NEON • Trening NDX</title>
+<style>
+:root{color-scheme:dark;--ink:#f0dfc1;--sub:#c0b39f;--mint:#62ddcf;--red:#fb8077;--line:#493a35;--blue:#77dbe1;--bg:#100f14;--gold:#d5b377;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+main{width:100%;padding:5px 0 8px;display:flow-root}
+h2,h3,p{margin:0 0 10px}h2,h3{font-family:var(--serif);font-weight:600;line-height:1.17;color:#f6e5c7;text-shadow:0 2px 3px #000}h2{font-size:clamp(22px,6.6vw,27px);letter-spacing:-.02em}h3{font-size:19px;color:var(--gold)}
+.muted,footer{color:var(--sub)}
+footer{padding:12px 6px 0;font-size:12px;line-height:1.55}
+.eyebrow{color:var(--gold);letter-spacing:.11em;font:700 14px/1.35 var(--serif);text-transform:uppercase}
+.mono{font:600 13px/1.4 ui-monospace,Consolas,monospace;color:var(--blue)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.card{
+  position:relative;isolation:isolate;
+  background:
+    radial-gradient(ellipse at 40% -8%,#772e3638,transparent 58%),
+    repeating-linear-gradient(123deg,#ffe8ba03 0 1px,transparent 1px 5px),
+    repeating-linear-gradient(64deg,#00000010 0 1px,transparent 1px 4px),
+    linear-gradient(120deg,#24181c,#19151a 45%,#141217);
+  border:1px solid #835f41;border-radius:5px;padding:clamp(13px,3.8vw,19px);
+  box-shadow:inset 0 0 0 2px #0e0a0e,inset 0 0 0 3px #d5b37730,inset 0 1px 16px #08080ca6,0 4px 9px #0004
+}
+.card::before,.card::after{
+  content:"";pointer-events:none;position:absolute;inset:-1px auto auto -1px;width:28px;height:28px;
+  background:linear-gradient(135deg,#fcdd9f,#b48956 55%,#6a402b);
+  clip-path:polygon(0 0,100% 0,79% 9%,40% 9%,30% 20%,53% 20%,20% 53%,20% 30%,9% 40%,9% 79%,0 100%)
+}
+.card::after{inset:auto -1px -1px auto;transform:rotate(180deg)}
+.card:nth-child(2){background-color:#2b151c;background-image:radial-gradient(ellipse at 5% 0%,#8d354638,transparent 64%),repeating-linear-gradient(128deg,#e3b17e04 0 1px,transparent 1px 4px),linear-gradient(155deg,#28191f,#171218 75%)}
+button{
+  cursor:pointer;color:#27180f;font:700 17px/1.25 var(--serif);letter-spacing:.015em;
+  background:linear-gradient(90deg,#65341b35,transparent 20%,transparent 80%,#65341b35),linear-gradient(#eed3a1,#d5b377 55%,#bc8f56);
+  box-shadow:0 2px 5px #0007,inset 0 0 0 2px #b0844b,inset 0 0 0 3px #ffe4a962;
+  border:1px solid #ffe4ac;border-radius:4px;padding:12px 6px;min-height:46px
+}
+form{margin-top:15px}label{font-weight:600;color:var(--gold)}
+input{font-family:inherit}input::placeholder{color:#ac9c90}button:active{filter:brightness(.88)}
+#play .tr-line .muted{font:600 16px/1.25 var(--serif);color:var(--gold)}
+#play .tr-figure svg{background:radial-gradient(ellipse at 54% 36%,#191b23,#100f14 80%);box-shadow:inset 0 0 0 1px #69523b,inset 0 0 10px #0009;border-radius:3px;padding:5px 3px}
+#play .tr-figure figcaption{margin-bottom:0}
+#play .tr-box p:last-child{margin-bottom:0}
+#play .tr-result{background:#100f1466;border-bottom:1px solid var(--line)}
+#play .tr-result .tr-cell:first-child{color:var(--gold)}
+#play .tr-result .tr-focus{background:linear-gradient(90deg,#60e8d70c,transparent)}
+.crest{display:flex;align-items:center;gap:3px;margin:0 auto 6px;max-width:540px}
+.crest::before,.crest::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#785b3e 55%,#d5b377)}
+.crest::after{transform:rotate(180deg)}
+.crest svg{display:block;width:94px;height:32px}
+@media(min-width:730px){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:305px){.mono{font-size:12px}.eyebrow{font-size:11px}}
+</style>
+</head>
+<body>
+<main id="training">
+<div class="crest" aria-hidden="true">
+  <svg viewBox="0 0 94 32" fill="none" stroke="#d5b377" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M1 16h10l4-4 4 4h10l-6-7 12 3 12 14 12-14 12-3-6 7h10l4-4 4 4h10M15 12l-4 4 4 4 4-4M79 12l-4 4 4 4 4-4"/>
+    <path d="M25 21l8-2 7 4-6-10-2-8 9 6m28 10-8-2-7 4 6-10 2-8-9 6" stroke="#926b47"/>
+    <path d="M47 1l8 13-8 17-8-17z" fill="#341923"/>
+    <path d="M47 7l4 7-4 9-4-9z" fill="#77dbe1" stroke="#77dbe1"/>
+    <path d="M47 7v16l4-9z" fill="#30777c" stroke="none"/>
+  </svg>
+</div>
+<section id="play" aria-label="Trening NDX"></section>
+<footer>Ćwiczenie na danych historycznych. Zmiany dzienne NDX w stosunku do poprzedniego zamknięcia zaokrąglono do 0,01%. Wykres ma umowną skalę. Źródła obliczeń to Yahoo Finance (^NDX) do 21.12.2026 i MarketWatch (22.12.2026).</footer>
+</main>
+<script>
+"use strict";
+// Data sesji i zmiany w punktach bazowych względem poprzedniego zamknięcia.
+// Kolejność to otwarcie, maksimum, minimum, zamknięcie.
+const changes = [
+["2026-01-05",105,125,59,77],
+["2026-01-06",24,100,11,94],
+["2026-01-07",-9,68,-18,6],
+["2026-01-08",-15,-12,-99,-57],
+["2026-01-09",5,119,-20,102],
+["2026-01-12",-58,33,-64,8],
+["2026-01-13",-3,33,-56,-18],
+["2026-01-14",-65,-46,-185,-107],
+["2026-01-15",118,124,21,32],
+["2026-01-16",64,74,-40,-7],
+["2026-01-20",-147,-98,-225,-212],
+["2026-01-21",24,205,3,136],
+["2026-01-22",88,99,29,76],
+["2026-01-23",-6,75,-33,34],
+["2026-01-26",10,75,-10,42],
+["2026-01-27",54,105,31,88],
+["2026-01-28",70,87,13,32],
+["2026-01-29",3,9,-232,-53],
+["2026-01-30",-56,-24,-165,-128],
+["2026-02-02",-24,110,-29,73],
+["2026-02-03",28,39,-243,-155],
+["2026-02-04",-39,-25,-259,-177],
+["2026-02-05",-111,-15,-175,-138],
+["2026-02-06",43,237,30,215],
+["2026-02-09",-49,104,-80,77],
+["2026-02-10",18,38,-61,-56],
+["2026-02-11",83,102,-59,29],
+["2026-02-12",24,43,-221,-204],
+["2026-02-13",-10,95,-70,18],
+["2026-02-17",-67,35,-140,-13],
+["2026-02-18",18,144,-2,80],
+["2026-02-19",-51,-4,-84,-41],
+["2026-02-20",-65,113,-66,87],
+["2026-02-23",-31,-11,-158,-121],
+["2026-02-24",22,127,-26,109],
+["2026-02-25",64,147,64,141],
+["2026-02-26",-20,-16,-201,-116],
+["2026-02-27",-90,-19,-115,-30],
+["2026-03-02",-144,40,-154,13],
+["2026-03-03",-198,-73,-271,-109],
+["2026-03-04",53,186,31,151],
+["2026-03-05",-40,32,-139,-29],
+["2026-03-06",-143,-53,-176,-151],
+["2026-03-09",-87,153,-144,132],
+["2026-03-10",14,89,-38,-4],
+["2026-03-11",39,78,-40,3],
+["2026-03-12",-78,-62,-177,-173],
+["2026-03-13",52,103,-80,-62],
+["2026-03-16",109,170,93,113],
+["2026-03-17",43,93,27,51],
+["2026-03-18",-22,-7,-147,-143],
+["2026-03-19",-125,15,-133,-29],
+["2026-03-20",-40,-36,-244,-188],
+["2026-03-23",156,237,83,122],
+["2026-03-24",-61,-7,-108,-77],
+["2026-03-25",97,130,33,67],
+["2026-03-26",-103,-55,-243,-238],
+["2026-03-27",-52,-48,-211,-193],
+["2026-03-30",76,97,-126,-78],
+["2026-03-31",111,364,107,343],
+["2026-04-01",60,178,55,118],
+["2026-04-02",-166,23,-211,11],
+["2026-04-06",41,91,-3,61],
+["2026-04-07",-34,7,-170,4],
+["2026-04-08",348,348,229,290],
+["2026-04-09",6,78,-46,72],
+["2026-04-10",33,57,-10,14],
+["2026-04-13",-19,108,-47,106],
+["2026-04-14",52,181,52,181],
+["2026-04-15",7,144,-5,140],
+["2026-04-16",20,75,-35,49],
+["2026-04-17",83,147,56,129],
+["2026-04-20",-4,-1,-97,-31],
+["2026-04-21",26,53,-70,-42],
+["2026-04-22",89,175,69,173],
+["2026-04-23",-34,26,-147,-57],
+["2026-04-24",112,198,76,195],
+["2026-04-27",-9,4,-53,1],
+["2026-04-28",-116,-70,-157,-101],
+["2026-04-29",15,63,-12,58],
+["2026-04-30",52,111,-58,98],
+["2026-05-01",21,122,18,94],
+["2026-05-04",8,40,-74,-21],
+["2026-05-05",88,150,70,131],
+["2026-05-06",78,212,69,208],
+["2026-05-07",5,79,-56,-12],
+["2026-05-08",71,235,66,235],
+["2026-05-11",-17,47,-31,29],
+["2026-05-12",-86,-45,-236,-87],
+["2026-05-13",33,133,-33,104],
+["2026-05-14",2,106,-6,73],
+["2026-05-15",-131,-65,-199,-154],
+["2026-05-18",42,43,-140,-45],
+["2026-05-19",-69,13,-147,-61],
+["2026-05-20",65,167,35,166],
+["2026-05-21",-50,57,-88,20],
+["2026-05-22",41,104,23,42],
+["2026-05-26",126,191,92,176],
+["2026-05-27",27,33,-64,-9],
+["2026-05-28",19,97,-42,84],
+["2026-05-29",36,81,-5,36],
+["2026-06-01",-13,99,-30,60],
+["2026-06-02",-14,51,-46,48],
+["2026-06-03",23,33,-71,-29],
+["2026-06-04",-130,-10,-157,-53],
+["2026-06-05",-137,-117,-486,-477],
+["2026-06-08",181,256,116,158],
+["2026-06-09",79,133,-414,-112],
+["2026-06-10",-66,44,-214,-198],
+["2026-06-11",78,350,14,329],
+["2026-06-12",-22,98,-77,64],
+["2026-06-15",221,321,219,306],
+["2026-06-16",-29,5,-190,-189],
+["2026-06-17",64,80,-121,-99],
+["2026-06-18",199,267,141,248],
+["2026-06-22",41,78,-70,-19],
+["2026-06-23",-322,-197,-353,-329],
+["2026-06-24",-6,84,-131,-43],
+["2026-06-25",213,213,-75,75],
+["2026-06-26",-136,-9,-187,-109],
+["2026-06-29",66,232,-44,225],
+["2026-06-30",6,186,-2,168],
+["2026-07-01",-120,-63,-161,-154],
+["2026-07-02",-10,79,-242,-161],
+["2026-07-06",84,177,77,126],
+["2026-07-07",-113,-91,-244,-177],
+["2026-07-08",-49,37,-123,27],
+["2026-07-09",80,178,50,162],
+["2026-07-10",-37,44,-82,33],
+["2026-07-13",-119,-95,-213,-188],
+["2026-07-14",102,147,36,110],
+["2026-07-15",59,63,-133,-28],
+["2026-07-16",-62,-57,-211,-162],
+["2026-07-17",-196,-55,-274,-149],
+["2026-07-20",97,148,-1,4],
+["2026-07-21",159,206,100,193],
+["2026-07-22",-70,7,-76,-54],
+["2026-07-23",-156,-94,-250,-187],
+["2026-07-24",-33,6,-141,-115],
+["2026-07-27",101,118,-122,-32],
+["2026-07-28",-82,-40,-209,-98],
+["2026-07-29",6,69,-211,-206],
+["2026-07-30",207,359,182,336],
+["2026-07-31",121,178,-54,60],
+["2026-08-03",2,201,-27,178],
+["2026-08-04",116,366,116,332],
+["2026-08-05",44,72,-89,-83],
+["2026-08-06",-89,28,-124,-39],
+["2026-08-07",76,127,27,119],
+["2026-08-10",-4,21,-39,-34],
+["2026-08-11",25,28,-66,-33],
+["2026-08-12",118,121,64,74],
+["2026-08-13",14,143,5,115],
+["2026-08-14",27,32,-50,-13],
+["2026-08-17",35,50,-25,-17],
+["2026-08-18",-134,-106,-190,-168],
+["2026-08-19",30,55,-69,-22],
+["2026-08-20",-44,-16,-105,-72],
+["2026-08-21",50,66,-24,33],
+["2026-08-24",-73,-54,-148,-97],
+["2026-08-25",72,109,19,64],
+["2026-08-26",-27,30,-38,5],
+["2026-08-27",88,143,49,143],
+["2026-08-28",-32,38,-87,-70],
+["2026-08-31",-10,17,-44,8],
+["2026-09-01",-136,-64,-171,-129],
+["2026-09-02",-21,30,-36,23],
+["2026-09-03",31,136,6,116],
+["2026-09-04",19,59,-14,21],
+["2026-09-08",34,38,-49,-12],
+["2026-09-09",-26,19,-59,-29],
+["2026-09-10",-110,-58,-130,-108],
+["2026-09-11",78,127,72,91],
+["2026-09-14",-163,-28,-171,-82],
+["2026-09-15",-9,5,-78,-65],
+["2026-09-16",60,103,-64,2],
+["2026-09-17",158,190,125,173],
+["2026-09-18",28,68,-26,67],
+["2026-09-21",102,308,98,283],
+["2026-09-22",5,95,5,82],
+["2026-09-23",-9,-9,-123,-85],
+["2026-09-24",-80,19,-87,3],
+["2026-09-25",13,62,-21,42],
+["2026-09-28",-59,-42,-172,-108],
+["2026-09-29",45,51,-14,21],
+["2026-09-30",27,96,23,23],
+["2026-10-01",41,68,-44,31],
+["2026-10-02",121,169,77,100],
+["2026-10-05",2,100,-3,87],
+["2026-10-06",58,92,42,48],
+["2026-10-07",-79,-17,-102,-21],
+["2026-10-08",-56,-11,-194,-139],
+["2026-10-09",57,72,14,51],
+["2026-10-12",-28,-22,-86,-71],
+["2026-10-13",-85,-22,-95,-31],
+["2026-10-14",-83,-43,-232,-202],
+["2026-10-15",-142,12,-181,-5],
+["2026-10-16",-46,-38,-288,-250],
+["2026-10-19",121,206,94,117],
+["2026-10-20",-46,62,-109,-13],
+["2026-10-21",73,149,35,113],
+["2026-10-22",-174,-138,-324,-290],
+["2026-10-23",-38,70,-46,0],
+["2026-10-26",32,154,19,109],
+["2026-10-27",46,152,23,129],
+["2026-10-28",27,67,-11,55],
+["2026-10-29",-131,-99,-187,-138],
+["2026-10-30",-271,-234,-445,-346],
+["2026-11-02",62,130,-147,-139],
+["2026-11-03",34,114,34,68],
+["2026-11-04",59,230,34,91],
+["2026-11-05",-126,-126,-644,-636],
+["2026-11-06",156,258,97,135],
+["2026-11-09",101,384,88,340],
+["2026-11-10",-92,30,-174,-60],
+["2026-11-11",190,307,130,228],
+["2026-11-12",-148,61,-153,-30],
+["2026-11-13",-8,2,-240,-122],
+["2026-11-16",-143,-115,-284,-267],
+["2026-11-17",12,23,-227,-72],
+["2026-11-18",65,87,-57,42],
+["2026-11-19",169,233,-234,-221],
+["2026-11-20",-125,-33,-606,-561],
+["2026-11-23",743,795,542,686],
+["2026-11-24",-167,-117,-303,-199],
+["2026-11-25",-345,-51,-474,-64],
+["2026-11-27",166,273,46,261],
+["2026-11-30",61,174,48,127],
+["2026-12-01",51,187,14,169],
+["2026-12-02",-54,-5,-117,-57],
+["2026-12-03",-22,139,-39,89],
+["2026-12-04",-178,-122,-297,-259],
+["2026-12-07",-123,-97,-206,-164],
+["2026-12-08",40,125,1,90],
+["2026-12-09",-44,84,-127,60],
+["2026-12-10",-98,53,-337,-325],
+["2026-12-11",14,199,-13,128],
+["2026-12-14",14,147,-139,-137],
+["2026-12-15",94,113,-87,-86],
+["2026-12-16",152,245,23,204],
+["2026-12-17",187,441,176,439],
+["2026-12-18",-26,158,-59,153],
+["2026-12-21",32,76,-52,26],
+["2026-12-22",-141,-124,-218,-133]
+];
+function median(values){
+  const sorted=values.slice().sort((a,b)=>a-b);
+  return (sorted[(sorted.length-1)>>1]+sorted[sorted.length>>1])/2;
+}
+function makeSession(changes,index,reveal){
+  const prior=changes.slice(index-20,index);
+  // Wylicz skale od najpóźniejszej znanej świecy wstecz. Bieżące i dalsze
+  // obserwacje nie mają wpływu ani na początkową skalę, ani na mediany.
+  let close=100;
+  const previous=[];
+  const fromBase=(r,base)=>({
+    open:base*(1+r[1]/10000), high:base*(1+r[2]/10000),
+    low:base*(1+r[3]/10000), close:base*(1+r[4]/10000)
+  });
+  for(let i=19;i>=0;i--){
+    const r=prior[i],base=close/(1+r[4]/10000);
+    previous.unshift({...fromBase(r,base),close});
+    close=base;
+  }
+  const downs=prior.map(r=>Math.max(0,-r[3]));
+  const result={previous,m20:median(downs)/100,m5:median(downs.slice(-5))/100};
+  if(reveal){
+    const row=changes[index];
+    result.day=fromBase(row,100);
+    result.down=Math.max(0,-row[3])/100;
+    result.date=row[0];
+    result.change=row[4]/100;
+  }
+  return result;
+}
+const Trening = (() => {
+  "use strict";
+  const number = new Intl.NumberFormat("pl-PL", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const fmt = n => number.format(n);
+  const pct = n => fmt(n) + "%";
+  const style = `<style>
+    #play .tr-line {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    #play .tr-meter {display:flex;gap:4px;margin:10px 0 15px}
+    #play .tr-meter span {height:6px;flex:1;background:var(--line);clip-path:polygon(0 50%,3px 0,calc(100% - 3px) 0,100% 50%,calc(100% - 3px) 100%,3px 100%)}
+    #play .tr-meter .done {background:var(--gold)}
+    #play .tr-meter .current {background:var(--blue)}
+    #play .tr-figure {margin:8px 0 0;font-variant-numeric:tabular-nums}
+    #play .tr-figure svg {display:block;width:100%;height:auto;max-height:360px}
+    #play .tr-note {color:var(--sub);font-size:13px;line-height:1.55;margin:10px 0}
+    #play .tr-input {display:flex;align-items:center;gap:12px;margin:8px 0 12px}
+    #play .tr-input input {min-width:0;width:100%;background:var(--bg);color:var(--ink);border:1px solid #896649;border-radius:4px;font-size:20px;padding:12px;box-shadow:inset 0 2px 6px #0008;box-sizing:border-box;caret-color:var(--blue)}
+    #play .tr-box {min-width:0}
+    #play .tr-box button {width:100%;min-height:44px}
+    #play .tr-alert {color:var(--red);font-size:14px}
+    #play .tr-result {margin-top:16px}
+    #play .tr-cell {font-variant-numeric:tabular-nums;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:5px;align-items:center;border-top:1px solid var(--line);padding:11px 0;text-align:right;font-size:clamp(12px,3.8vw,16px)}
+    #play .tr-cell>* {min-width:0;overflow-wrap:anywhere}
+    #play .tr-cell>*:first-child {text-align:left}
+    #play .tr-focus {color:var(--mint)}
+    #play .tr-value {font-size:clamp(18px,4vw,28px);font-weight:650;font-variant-numeric:tabular-nums;color:var(--blue)}
+    #play .tr-box :focus-visible {outline:2px solid var(--blue);outline-offset:3px}
+  </style>`;
+
+  function candles(previous, today) {
+    // Zakres osi oraz opisy przed odkryciem również bazują wyłącznie na przeszłości.
+    const series = today ? [...previous, today] : previous;
+    const prev = previous.at(-1).close;
+    const top = Math.max(...series.map(r => r.high));
+    const bottom = Math.min(...series.map(r => r.low));
+    const pad = Math.max((top - bottom) / 10, prev * 0.0005);
+    const y = n => 10 + 218 * (top + pad - n) / (top - bottom + 2 * pad);
+    const x = i => 12 + i * 19;
+    const desc = today ? "Ostatnia świeca po prawej pokazuje odsłoniętą sesję." : "Po prawej jest miejsce na kolejną sesję.";
+    let svg = `<svg role="img" aria-label="NDX, 20 poprzednich sesji. ${desc}" viewBox="0 0 494 260">
+      <rect x="384" y="6" width="23" height="226" rx="5" fill="var(--blue)" opacity="0.11"/>`;
+    for (let i = 0; i <= 4; i++) {
+      const price = bottom + i * (top - bottom) / 4;
+      if (top === bottom || Math.abs(y(price) - y(prev)) < 22) continue;
+      svg += `<path d="M3 ${y(price)} H408" stroke="var(--line)"/>
+        <text x="490" y="${y(price)+5}" text-anchor="end" fill="var(--sub)" font-size="19">${fmt(price)}</text>`;
+    }
+    svg += `<path d="M3 ${y(prev)} H408" stroke="var(--blue)" stroke-dasharray="4 4"/>
+      <text x="490" y="${y(prev)+5}" text-anchor="end" font-size="19" fill="var(--blue)">${fmt(prev)}</text>`;
+    series.forEach((r, i) => {
+      const color = r.close >= r.open ? "var(--mint)" : "var(--red)";
+      svg += `<g><title>${i === 20 ? "Badana sesja" : "Sesja −" + (20-i)} · otwarcie ${fmt(r.open)} · maksimum ${fmt(r.high)} · minimum ${fmt(r.low)} · zamknięcie ${fmt(r.close)}</title>
+        <path d="M${x(i)} ${y(r.high)} V${y(r.low)}" stroke="${color}" stroke-width="1.8"/>
+        <rect x="${x(i)-5.5}" y="${y(Math.max(r.open,r.close))}" width="11" height="${Math.max(1.7,Math.abs(y(r.close)-y(r.open)))}" rx="1" fill="${color}"/></g>`;
+    });
+    for (const i of [0,5,10,15,20]) {
+      svg += `<text x="${i ? x(i) : 1}" y="252" fill="${i===20 ? "var(--blue)" : "var(--sub)"}" text-anchor="${i ? "middle" : "start"}" font-size="19">${i===20 ? (today ? "0" : "?") : "−" + (20-i)}</text>`;
+    }
+    return svg + "</svg>";
+  }
+
+  function init(root, changes) {
+    const count=10;
+    const eligible=changes.slice(20).map((_,i)=>i+20);
+    let selection, scores;
+    function reset() {
+      const pool = eligible.slice();
+      selection = [];
+      for (let i = 0; i < count; i++) {
+        const k = Math.floor(Math.random() * pool.length);
+        selection.push(pool.splice(k, 1)[0]);
+      }
+      // Wcześniejsze ćwiczenia nie mogą ujawnić przyszłej świecy.
+      selection.sort((a,b)=>a-b);
+      scores = [];
+      render();
+    }
+    function render(revealed = false) {
+      const current = scores.length - Number(revealed);
+      const i=selection[current];
+      const p=makeSession(changes,i,revealed);
+      const day=p.day;
+      const done = scores.length === count;
+      const result = () => {
+        const your = scores.at(-1);
+        const mean = key => scores.reduce((total,row)=>total+row[key],0)/scores.length;
+        const line = (name, value, key) => `<div class="tr-cell${key==="err" ? " tr-focus" : ""}" role="row"><strong role="rowheader">${name}</strong><span role="cell">${pct(value)}</span><span role="cell">${fmt(your[key])}</span><b role="cell">${fmt(mean(key))}</b></div>`;
+        return `<div class="eyebrow">${p.date.split("-").reverse().join(".")} · NDX</div>
+          <h2 tabindex="-1" id="tr-outcome">Zejście o ${pct(p.down)}</h2>
+          <p>Minimum na skali wykresu wyniosło <b>${fmt(day.low)}</b>. ${day.low >= 100 ? "Indeks utrzymał się na poziomie bazy lub powyżej. " : ""}Zmiana na zamknięciu wyniosła <b>${p.change>0?"+":""}${pct(p.change)}</b>.</p>
+          <div class="tr-result" role="table" aria-label="Prognozy i błędy bezwzględne">
+            <div class="tr-cell muted" role="row"><span role="columnheader">Metoda</span><span role="columnheader">Ocena</span><span role="columnheader">Błąd</span><span role="columnheader">MAE</span></div>
+            ${line("Ty",your.guess,"err")}${line("M20",p.m20,"e20")}${line("M5",p.m5,"e5")}
+          </div>
+          <p class="tr-note">Błąd bezwzględny i jego średnia (MAE) w punktach procentowych. Wszystkie trzy średnie obejmują te same próby (${scores.length}). M20 i M5 to mediany zejść z 20 i 5 poprzednich sesji.</p>
+          ${done ? '<h3>Koniec rundy</h3><p class="tr-note">Wynik opisuje wyłącznie tę próbę historyczną. Nowa runda zeruje wyniki.</p>' : ''}
+          <button type="button" class="primary" id="tr-next">${done ? "Nowa runda" : "Następna sesja"}</button>`;
+      };
+      root.innerHTML = style + `<div class="tr-line"><span class="eyebrow">Trening NDX</span><b class="mono">Sesja ${current+1} / ${count}</b></div>
+        <div class="tr-meter" aria-hidden="true">${selection.map((_,k)=>`<span class="${k < scores.length ? 'done' : k === current ? 'current' : ''}"></span>`).join("")}</div>
+        <div class="grid2">
+          <div class="card tr-box">
+            <div class="tr-line"><span class="muted">Baza na zamknięciu</span><span class="tr-value">100</span></div>
+            <figure class="tr-figure">${candles(p.previous,day)}
+              <figcaption class="tr-note">20 poprzednich sesji. <span style="color:var(--mint)">Zielona świeca</span> oznacza zamknięcie na poziomie otwarcia lub wyżej, <span style="color:var(--red)">czerwona</span> poniżej. Niebieska linia wyznacza bazę. ${revealed ? "Ostatnia świeca w podświetlonej kolumnie to badana sesja." : "Podświetlona kolumna czeka na wynik."}</figcaption>
+            </figure>
+          </div>
+          <div class="card tr-box">${revealed ? result() : `
+            <h2>Jak nisko zejdzie NDX?</h2>
+            <p>Oszacuj spadek od poprzedniego zamknięcia do minimum kolejnej sesji. Wpisz 0, jeśli indeks utrzyma się na poziomie bazy lub wyżej.</p>
+            <form id="tr-form" autocomplete="off" novalidate>
+              <label for="tr-guess">Twoja ocena spadku</label>
+              <div class="tr-input"><input id="tr-guess" type="text" inputmode="decimal" maxlength="12" placeholder="np. 0,75" aria-describedby="tr-error" required><b>%</b></div>
+              <p class="tr-alert" id="tr-error" role="alert"></p>
+              <button type="submit" class="primary" id="tr-show">Odkryj sesję</button>
+            </form>
+            <p class="tr-note">Losowe sesje oglądasz po kolei od najstarszej. Po odkryciu daty porównasz swój błąd z dwiema medianami. Wyniki znikną po odświeżeniu strony.</p>`}</div>
+        </div>`;
+      requestAnimationFrame(sendHeight);
+      if (revealed) {
+        root.querySelector("#tr-outcome").focus({preventScroll:true});
+        root.querySelector("#tr-next").addEventListener("click", () => {
+          if (done) reset(); else render();
+          root.scrollIntoView({block:"start"});
+        }, {once:true});
+      } else {
+        const input = root.querySelector("#tr-guess");
+        root.querySelector("#tr-form").addEventListener("submit", e => {
+          e.preventDefault();
+          if (scores.length !== current) return;
+          const value = input.value.trim().replace(",", ".");
+          const guess = Number(value);
+          if (!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(value) || !Number.isFinite(guess) || guess < 0 || guess > 100) {
+            root.querySelector("#tr-error").textContent = "Wpisz liczbę od 0 do 100, np. 0,75.";
+            input.setAttribute("aria-invalid","true");
+            requestAnimationFrame(sendHeight);
+            input.focus();
+            return;
+          }
+          const {down}=makeSession(changes,i,true);
+          scores.push({guess, err:Math.abs(guess-down), e20:Math.abs(p.m20-down), e5:Math.abs(p.m5-down)});
+          render(true);
+        });
+      }
+    }
+    reset();
+  }
+  return {init};
+})();
+let lastHeight=0;
+function sendHeight(){
+  if(window.parent===window)return;
+  const height=Math.ceil(document.getElementById("training").getBoundingClientRect().height);
+  if(height>0 && height!==lastHeight){
+    lastHeight=height;
+    window.parent.postMessage({type:"NEON_TRAIN_HEIGHT",height},"*");
+  }
+}
+Trening.init(document.getElementById("play"),changes);
+if("ResizeObserver" in window){
+  const observer=new ResizeObserver(()=>requestAnimationFrame(sendHeight));
+  observer.observe(document.getElementById("training"));
+}
+window.addEventListener("resize",sendHeight);
+window.addEventListener("load",()=>{lastHeight=0;sendHeight()});
+</script>
+</body>
+</html>

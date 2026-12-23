@@ -1,41 +1,42 @@
-const CACHE='neon-mobile-v3.0.0';
-const STATIC=['./manifest.json','./icon-192.png','./icon-512.png'];
-self.addEventListener('install',e=>{
-  self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(STATIC)));
+const CACHE = 'neon-mobile-v3.1.0';
+const ROOT = new URL('./', self.location.href);
+const FILES = ['index.html','trening.html','cytadela.webp','manifest.json','icon-192.png','icon-512.png','version.json','status.json','market-intel.json'];
+const key = file => new URL(file,ROOT).href;
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.addAll(FILES.map(f=>new Request(key(f), {cache:'reload'})));
+    await self.skipWaiting();
+  })());
 });
-self.addEventListener('activate',e=>{
-  e.waitUntil(Promise.all([
-    caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))),
-    self.clients.claim()
-  ]));
+self.addEventListener('activate', event => {
+  event.waitUntil((async()=>{
+    for (const k of await caches.keys()) {
+      if (/^neon-mobile-v\d+\.\d+\.\d+$/.test(k) && k !== CACHE) await caches.delete(k);
+    }
+    await self.clients.claim();
+  })());
 });
-async function networkFirst(req){
-  try{
-    const res=await fetch(req,{cache:'no-store'});
-    const c=await caches.open(CACHE); c.put(req,res.clone());
-    return res;
-  }catch(e){
-    return (await caches.match(req)) || (await caches.match('./index.html')) || new Response('Offline',{status:503});
-  }
-}
-async function cacheFirst(req){
-  const hit=await caches.match(req);
-  if(hit) return hit;
-  const res=await fetch(req);
-  const c=await caches.open(CACHE); c.put(req,res.clone());
-  return res;
-}
-self.addEventListener('fetch',e=>{
-  if(e.request.method!=='GET') return;
-  const u=new URL(e.request.url);
-  if(u.origin!==location.origin) return;
-  if(u.pathname.endsWith('/index.html') || u.pathname.endsWith('/status.json') || u.pathname.endsWith('/version.json') || u.pathname.endsWith('/market-intel.json') || u.pathname.endsWith('/manifest.json') || u.pathname.endsWith('/neon-mobile/')){
-    e.respondWith(networkFirst(e.request));
-  } else {
-    e.respondWith(cacheFirst(e.request));
-  }
+self.addEventListener('fetch',event=>{
+  const req=event.request, url=new URL(req.url);
+  if(req.method!=='GET'||url.origin!==ROOT.origin||!url.pathname.startsWith(ROOT.pathname))return;
+  const file=url.pathname.slice(ROOT.pathname.length)||'index.html';
+  if(!FILES.includes(file))return;
+  event.respondWith((async()=>{
+    const cache=await caches.open(CACHE);
+    const saved=()=>cache.match(key(file));
+    if(/\.(png|webp)$/.test(file)){ const hit=await saved(); if(hit)return hit; }
+    try{
+      const response=await fetch(req,{cache:'no-store'});
+      if(!response.ok)throw Error('offline');
+      if(file.endsWith('.json'))await response.clone().json();
+      try{await cache.put(key(file),response.clone())}catch{}
+      return response;
+    }catch{
+      return (await saved()) || new Response('Brak pliku offline',{status:503});
+    }
+  })());
 });
 self.addEventListener('message',e=>{
-  if(e.data && e.data.type==='SKIP_WAITING') self.skipWaiting();
+  if(e.data?.type==='SKIP_WAITING')e.waitUntil(self.skipWaiting());
 });
