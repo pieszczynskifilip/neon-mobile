@@ -1,6 +1,6 @@
-const CACHE = 'neon-mobile-v3.1.0';
+const CACHE = 'neon-mobile-v3.2.0';
 const ROOT = new URL('./', self.location.href);
-const FILES = ['index.html','trening.html','cytadela.webp','manifest.json','icon-192.png','icon-512.png','version.json','status.json','market-intel.json'];
+const FILES = ['index.html','trening.html','cytadela.webp','rdzen.webp','manifest.json','icon-192.png','icon-512.png','version.json','status.json','market-intel.json'];
 const key = file => new URL(file,ROOT).href;
 self.addEventListener('install', event => {
   event.waitUntil((async () => {

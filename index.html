@@ -217,6 +217,48 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 @media(max-width:365px){.wrap{padding-inline:10px}.quick.ndxQuick small{max-width:84%;margin:4px auto 0}.nav button{font-size:9px}.hero h1{font-size:24px}.citadel .eyebrow{font-size:9px}.citadel{background-position:76% 50%}.nowItem b{font-size:12px}.marketTabs button{font-size:10px}}
 @media(min-width:650px){.hero h1,.citadel .marketTitle{max-width:45%}.citadel{padding-left:28px}.nowItem small,.hero #snapshotLine,.healthLine{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Dwa niezależne zestawy motywów • 3.2 */
+html:not(.tech){--cyan:#e5ba77;--line:#564133;--muted:#c0afa0;--good:#d9ce96}
+html:not(.tech) .hero .citadel,html:not(.tech) .parchment{background-image:url('./cytadela.webp');filter:sepia(.14)}
+html:not(.tech) .citadel .eyebrow{font-family:var(--serif);font-size:11px;color:#e4c28e;letter-spacing:.13em}
+html:not(.tech) .brand span,html:not(.tech) .nav button{font-family:var(--serif)}
+html:not(.tech) .brand svg path:last-child{fill:#df6652}
+html:not(.tech) .nowItem:nth-child(2) .n{color:#ebc77f;border-color:#96704b;background:#40191a}
+html:not(.tech) :is(.nav button.active,.action.primary,.modalBtns .save,.captureRow button){background:linear-gradient(#502122,#2a1218);color:#ffe0a6;border-color:#986337;box-shadow:inset 0 1px #e5b66b33}
+html:not(.tech) :is(.action.primary,.modalBtns .save,.captureRow button){font-family:var(--serif)}
+.parchment{margin:0 0 18px;border:1px solid #977041;min-height:110px}
+.parchment h2{color:#f9d99e;font:500 clamp(26px,7vw,40px) var(--serif);margin:2px 0}
+html.tech{--bg:#060b19;--line:#233f60;--line2:#376a95;--panel:#0d1832;--panel2:#0a1023;--cyan:#70f5ff;--gold:#ffdf9a;--text:#e6f4ff;--muted:#a3bdd3;--good:#62e1ce;--warn:#ffd695;--bad:#ff8c84;--serif:'Segoe UI',system-ui,sans-serif}
+html.tech body{background:radial-gradient(ellipse at 70% 0,#17359080,transparent 58vh),repeating-linear-gradient(90deg,transparent 0 31px,#5792ff08 31px 32px),repeating-linear-gradient(0deg,transparent 0 31px,#5792ff08 31px 32px),var(--bg)}
+.tech .brand{font:800 21px 'Segoe UI',system-ui;letter-spacing:.13em;color:#e4c481}
+.tech .brand span{border-color:#4472a1}
+.tech .brand svg{display:none}
+.tech .brand:before{content:'';display:block;width:34px;height:40px;background:linear-gradient(110deg,#11388e,#56eeff 37%,#fff5b4 44%,#3684ef 58%,#f2c46d 72%,#ffffff);clip-path:polygon(50% 0,68% 45%,96% 18%,82% 61%,50% 100%,18% 61%,4% 18%,32% 45%)}
+.tech #clock{font:600 16px ui-monospace,monospace;color:#92edff}
+.tech :is(.marketHero,.system,.feedSetup,.regimeBox,.customChart,.note,.intelCard,.predItem,.watchGroup,.resultItem,.timeCell,.diagItem,.mw,.marketNote,.tvBox,.modal,.toast,.updateBar,.card,.captureBox){
+  background:linear-gradient(153deg,#0f2851ab,#0b152d 56%,#070d1d);border:1px solid #356191;box-shadow:inset 0 0 0 2px #071026,inset 0 1px 14px #2c82f012,0 6px 16px #0003;border-radius:13px 3px 13px 3px
+}
+.tech .marketHero{border:1px solid #b0915d;box-shadow:inset 0 0 0 2px #0e1426,0 0 25px #0e6df932}
+.tech .marketHero:after{background:#70f5ff;box-shadow:inset 0 0 0 1.5px #0d3066,0 0 12px #068ced}
+.tech .citadel{background:#05132b url('./rdzen.webp') 75% center/cover no-repeat;border-bottom:1px solid #548fbe;border-top-left-radius:9px}
+.tech .citadel:before{background:linear-gradient(90deg,#030d23dd,transparent 66%)}
+.tech .citadel .marketTitle{font:650 clamp(23px,6.6vw,40px)/1.04 'Segoe UI',system-ui,sans-serif;color:#f6dfa6;letter-spacing:-.04em;text-shadow:0 2px 8px #010817}
+.tech :is(.nav,.marketTabs button,.nav button,.action,.chartSwitch button,.feedSetup button,.detailBtns a,.captureRow button,.modal button,.noteBtns button,.inlineBtns button,.modalBtns button,.updateBar button,.badge,.diagItem,.livePill,.feedBadge,.fieldStatus,.toast,.align){background:linear-gradient(135deg,#102441,#071022);color:#bdd8f2;border:1px solid #315581;border-radius:8px 2px;box-shadow:inset 0 0 0 1px #041226}
+.tech .marketTabs #trainTab{color:#ffdc94;border-color:#ac8c51;background:linear-gradient(#233656,#0a1a39)}
+.tech .nav button.active,.tech .marketTabs button.active,.tech .marketTabs #trainTab.active,.tech .chartSwitch button.active,.tech .action.primary,.tech .feedSetup button:first-child,.tech .detailBtns a.primary,.tech .modalBtns .save{
+  background:linear-gradient(#154887,#0a2057);border-color:#59e2ff;color:#b9fcff;box-shadow:inset 0 0 9px #147fc45c,0 0 10px #118be042
+}
+.tech :is(.watchDetail,.detailCell,.aiStrip,.predBox,.spark,.chartSvg,.field input,.modal textarea,.feedSetup input,.modal input,.field select,.feedNotice,#ndxFrame){background:#060c1c;border-color:#365986;color:#dfefff}
+.tech .watchIcon{background:linear-gradient(135deg,#153671,#070e23);border:1px solid #ad8e5c;color:#ffdc94;clip-path:polygon(19% 0,100% 0,100% 81%,81% 100%,0 100%,0 19%)}
+.tech .watchMeta b,.tech .chartHead b,.tech .asset b{color:#ebf9ff}
+.tech .feedNotice{border-left-color:#58d4ff}
+.tech .bottom{background:linear-gradient(0deg,#060b19fc 70%,transparent)}
+.tech .nav{border-color:#42729b}
+.tech .nav button{border-color:transparent;background:none;box-shadow:none}
+.tech .sectionTitle:before{background:#61dffb;box-shadow:0 0 10px #37ceff}
+.tech .systemHeader{margin:0 0 15px;border:1px solid #5884af;border-bottom-color:#d6b778}
+@media(min-width:650px){.tech .citadel{min-height:238px}}
+
 </style>
 </head>
 <body>
@@ -230,7 +272,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
   <section id="view-home" class="view active">
     <section class="hero">
-      <div class="citadel"><div class="eyebrow">TERMINAL // 3.1</div><h1>Rynek<br>i system</h1></div>
+      <div class="citadel"><div class="eyebrow">KRONIKA · 3.2</div><h1>Rynek<br>i system</h1></div>
       <p id="snapshotLine">Ładowanie statusu…</p>
       <div class="healthLine"><span class="dot" id="healthDot"></span><span id="healthText">Sprawdzam system…</span></div>
       <div class="nowGrid">
@@ -270,7 +312,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
   <section id="view-market" class="view">
     <section class="marketHero">
-      <div class="citadel"><div class="eyebrow">MARKET // 3.1</div><h2 class="marketTitle">Nasdaq‑100<br>i rynki</h2></div>
+      <div class="citadel"><div class="eyebrow">MARKET // 3.2</div><h2 class="marketTitle">Nasdaq‑100<br>i rynki</h2></div>
       <div class="marketTop">
         <div>
           
@@ -345,12 +387,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 
   <section id="view-modules" class="view">
+    <div class="citadel parchment"><h2>Moduły</h2></div>
     <div class="sectionTitle"><h2>ALL MODULES</h2><button class="textBtn" id="modulesSetupBtn">⚙ LINKI</button></div>
     <section class="grid" id="moduleGrid2"></section>
     <div class="footerNote">Każdy moduł ma prywatne linki przechowywane lokalnie na tym urządzeniu oraz publiczny/bezpieczny link do źródła.</div>
   </section>
 
   <section id="view-capture" class="view">
+    <div class="citadel parchment"><h2>Notatnik</h2></div>
     <div class="sectionTitle"><h2>CAPTURE</h2><span>lokalny inbox</span></div>
     <section class="captureBox">
       <textarea id="captureText" placeholder="Pomysł, termin, link, rzecz do sprawdzenia…"></textarea>
@@ -365,7 +409,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   </section>
 
   <section id="view-system" class="view">
-    <div class="sectionTitle"><h2>SYSTEM CONTROL</h2><span>v3.1</span></div>
+    <div class="citadel systemHeader"><div class="eyebrow">NEON // 3.2</div><h2 class="marketTitle">System</h2></div>
+    <div class="sectionTitle"><h2>SYSTEM CONTROL</h2><span>v3.2</span></div>
     <section class="system">
       <div class="systemRow"><span>Status snapshot</span><span id="diagSnapshot">—</span></div>
       <div class="systemRow"><span>Private config</span><span id="diagLinks">—</span></div>
@@ -377,7 +422,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     <div class="diag">
       <div class="diagItem"><b>Install mode</b><small id="diagStandalone">—</small></div>
       <div class="diagItem"><b>Storage</b><small id="diagStorage">—</small></div>
-      <div class="diagItem"><b>App version</b><small id="diagVersion">3.1.0</small></div>
+      <div class="diagItem"><b>App version</b><small id="diagVersion">3.2.0</small></div>
       <div class="diagItem"><b>Remote version</b><small id="diagRemoteVersion">—</small></div>
     </div>
 
@@ -430,7 +475,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <div class="toast" id="toast"></div>
 
 <script>
-const APP_VERSION='3.1.0';
+const APP_VERSION='3.2.0';
 const STORAGE_KEY='neon_config_v1';
 const NOTES_KEY='neon_capture_v1';
 
@@ -667,6 +712,9 @@ function saveCapture(){
   const n=getNotes();n.unshift({id:String(Date.now()),ts:new Date().toISOString(),category:$('captureCategory').value,text:t});setNotes(n);$('captureText').value='';toast('✓ ZAPISANO LOKALNIE');
 }
 function showView(name){
+  const tech=name==='market'||name==='system';
+  document.documentElement.classList.toggle('tech',tech);
+  document.querySelector('meta[name=theme-color]').content=tech?'#060b19':'#100e12';
   if(name==='market' && !document.querySelector('#view-market.active'))loadMarketIntel(false);
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));
   document.querySelectorAll('.nav button[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name));

@@ -7,65 +7,114 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>NEON • Trening NDX</title>
 <style>
-:root{color-scheme:dark;--ink:#f0dfc1;--sub:#c0b39f;--mint:#62ddcf;--red:#fb8077;--line:#493a35;--blue:#77dbe1;--bg:#100f14;--gold:#d5b377;--serif:Georgia,"Times New Roman",serif}
+:root{
+  color-scheme:dark;--ink:#eff8ff;--sub:#afc4db;--mint:#66efd0;--red:#ff8c90;
+  --line:#254367;--blue:#6ff4ff;--ion:#459aff;--bg:#060c1c;--gold:#eed298;
+  --display:"Bahnschrift","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --digits:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --plate:polygon(0 17px,17px 0,calc(100% - 35px) 0,calc(100% - 27px) 5px,100% 5px,100% calc(100% - 17px),calc(100% - 17px) 100%,34px 100%,26px calc(100% - 5px),0 calc(100% - 5px))
+}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-main{width:100%;padding:5px 0 8px;display:flow-root}
-h2,h3,p{margin:0 0 10px}h2,h3{font-family:var(--serif);font-weight:600;line-height:1.17;color:#f6e5c7;text-shadow:0 2px 3px #000}h2{font-size:clamp(22px,6.6vw,27px);letter-spacing:-.02em}h3{font-size:19px;color:var(--gold)}
+main{width:100%;padding:0 0 8px;display:flow-root;background:radial-gradient(ellipse 66% 135px at 50% 0,#15499e57,transparent 95%)}
+h2,h3,p{margin:0 0 10px}
+h2,h3{font-family:var(--display);font-weight:660;line-height:1.2;color:#f5fbff;text-shadow:0 0 17px #549bff50}
+h2{font-size:clamp(22px,6.6vw,27px);letter-spacing:-.03em}h3{font-size:19px;color:var(--gold)}
 .muted,footer{color:var(--sub)}
 footer{padding:12px 6px 0;font-size:12px;line-height:1.55}
-.eyebrow{color:var(--gold);letter-spacing:.11em;font:700 14px/1.35 var(--serif);text-transform:uppercase}
-.mono{font:600 13px/1.4 ui-monospace,Consolas,monospace;color:var(--blue)}
-.grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.eyebrow{color:var(--gold);letter-spacing:.13em;font:720 14px/1.35 var(--display);text-transform:uppercase}
+.mono{font:600 13px/1.4 var(--digits);color:var(--blue)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .card{
-  position:relative;isolation:isolate;
+  position:relative;isolation:isolate;clip-path:var(--plate);padding:clamp(17px,4vw,22px) clamp(13px,3.8vw,19px);
+  background:linear-gradient(133deg,#926635 0,#ffe8aa 7%,#886033 14%,#4fa4fb 20%,#253f66 42%,#655236 70%,#ffe4a0 92%,#a06b2d)
+}
+.card::before,.card::after{content:"";pointer-events:none;position:absolute;z-index:-1}
+.card::before{
+  inset:1px;clip-path:var(--plate);
   background:
-    radial-gradient(ellipse at 40% -8%,#772e3638,transparent 58%),
-    repeating-linear-gradient(123deg,#ffe8ba03 0 1px,transparent 1px 5px),
-    repeating-linear-gradient(64deg,#00000010 0 1px,transparent 1px 4px),
-    linear-gradient(120deg,#24181c,#19151a 45%,#141217);
-  border:1px solid #835f41;border-radius:5px;padding:clamp(13px,3.8vw,19px);
-  box-shadow:inset 0 0 0 2px #0e0a0e,inset 0 0 0 3px #d5b37730,inset 0 1px 16px #08080ca6,0 4px 9px #0004
+    linear-gradient(135deg,#856a3e 0 16px,#0b1528 16px 19px,#4ce2ff 19px 20px,transparent 20px),
+    linear-gradient(-45deg,#856a3e 0 16px,#0b1528 16px 19px,#4ce2ff 19px 20px,transparent 20px),
+    radial-gradient(ellipse at 86% -10%,#12569266,transparent 56%),
+    repeating-linear-gradient(119deg,#8cdfff04 0 1px,transparent 1px 5px),
+    linear-gradient(155deg,#102446,#0a1429 53%,#090f21)
 }
-.card::before,.card::after{
-  content:"";pointer-events:none;position:absolute;inset:-1px auto auto -1px;width:28px;height:28px;
-  background:linear-gradient(135deg,#fcdd9f,#b48956 55%,#6a402b);
-  clip-path:polygon(0 0,100% 0,79% 9%,40% 9%,30% 20%,53% 20%,20% 53%,20% 30%,9% 40%,9% 79%,0 100%)
+.card::after{
+  right:17px;top:3px;height:2px;width:32%;transform:skewX(46deg);background:linear-gradient(to right,transparent,#58acff 35%,#9cffff 76%,transparent);
+  box-shadow:0 0 8px #3bc7ff99
 }
-.card::after{inset:auto -1px -1px auto;transform:rotate(180deg)}
-.card:nth-child(2){background-color:#2b151c;background-image:radial-gradient(ellipse at 5% 0%,#8d354638,transparent 64%),repeating-linear-gradient(128deg,#e3b17e04 0 1px,transparent 1px 4px),linear-gradient(155deg,#28191f,#171218 75%)}
+.card:nth-child(2)::after{right:auto;left:40px}
 button{
-  cursor:pointer;color:#27180f;font:700 17px/1.25 var(--serif);letter-spacing:.015em;
-  background:linear-gradient(90deg,#65341b35,transparent 20%,transparent 80%,#65341b35),linear-gradient(#eed3a1,#d5b377 55%,#bc8f56);
-  box-shadow:0 2px 5px #0007,inset 0 0 0 2px #b0844b,inset 0 0 0 3px #ffe4a962;
-  border:1px solid #ffe4ac;border-radius:4px;padding:12px 6px;min-height:46px
+  position:relative;isolation:isolate;cursor:pointer;color:#05152c;font:800 15px/1.25 var(--display);
+  text-transform:uppercase;letter-spacing:.055em;
+  background:linear-gradient(90deg,#78512d,#f9e3b2 8%,#b5faff 27%,#e0ffff 60%,#91d5f4 78%,#fce8bc 92%,#815320);
+  clip-path:polygon(0 11px,12px 0,100% 0,100% calc(100% - 11px),calc(100% - 12px) 100%,0 100%);
+  border:0;padding:14px 18px;min-height:48px
 }
+button::before,button::after{content:"";pointer-events:none;position:absolute;z-index:-1;clip-path:inherit}
+button::before{inset:2px;background:#08204b}
+button::after{
+  inset:3px 6px;
+  background:linear-gradient(111deg,#c59e5f 6px,#fff1bc 7px,#082b52 8px 11px,transparent 11px),linear-gradient(-69deg,#b28541 6px,#fce1a1 7px,#082b52 8px 11px,transparent 11px),linear-gradient(#bcffff,#63e9ff 53%,#4db9fe)
+}
+button:active{filter:brightness(.85)}
+button:focus-visible::after{background:#fff8bc}
 form{margin-top:15px}label{font-weight:600;color:var(--gold)}
-input{font-family:inherit}input::placeholder{color:#ac9c90}button:active{filter:brightness(.88)}
-#play .tr-line .muted{font:600 16px/1.25 var(--serif);color:var(--gold)}
-#play .tr-figure svg{background:radial-gradient(ellipse at 54% 36%,#191b23,#100f14 80%);box-shadow:inset 0 0 0 1px #69523b,inset 0 0 10px #0009;border-radius:3px;padding:5px 3px}
+input{font-family:var(--digits)}input::placeholder{color:#8eabc8}
+#play .tr-line .muted{font:600 15px/1.25 var(--display);color:var(--gold)}
+#play .tr-figure svg{
+  background:linear-gradient(90deg,#3074c916 1px,transparent 1px) left center/9.6% 100%,radial-gradient(ellipse at 50% 55%,#0a1c35,#050b19 86%);
+  box-shadow:inset 0 0 0 1px #29608a,inset 0 0 20px #207ce52b,0 0 12px #227dff18;
+  border-radius:3px;padding:5px 3px
+}
 #play .tr-figure figcaption{margin-bottom:0}
 #play .tr-box p:last-child{margin-bottom:0}
-#play .tr-result{background:#100f1466;border-bottom:1px solid var(--line)}
+#play .tr-result{background:#060c1ca1;border-bottom:1px solid var(--line)}
 #play .tr-result .tr-cell:first-child{color:var(--gold)}
-#play .tr-result .tr-focus{background:linear-gradient(90deg,#60e8d70c,transparent)}
-.crest{display:flex;align-items:center;gap:3px;margin:0 auto 6px;max-width:540px}
-.crest::before,.crest::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#785b3e 55%,#d5b377)}
-.crest::after{transform:rotate(180deg)}
-.crest svg{display:block;width:94px;height:32px}
+#play .tr-result .tr-focus{background:linear-gradient(90deg,#60e8d711,transparent);color:var(--blue)}
+#play .tr-input b{color:var(--blue);font:650 20px/1 var(--digits)}
+#play .tr-value{font-family:var(--digits);text-shadow:0 0 10px #6ff4ff56}
+.crest{position:relative;display:grid;place-items:center;margin:0 auto 5px;max-width:640px}
+.crest svg{display:block;width:min(100%,390px);height:auto}
 @media(min-width:730px){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:305px){.mono{font-size:12px}.eyebrow{font-size:11px}}
+@media(max-width:305px){.mono{font-size:12px}.eyebrow{font-size:12px}button{font-size:14px}}
 </style>
 </head>
 <body>
 <main id="training">
 <div class="crest" aria-hidden="true">
-  <svg viewBox="0 0 94 32" fill="none" stroke="#d5b377" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M1 16h10l4-4 4 4h10l-6-7 12 3 12 14 12-14 12-3-6 7h10l4-4 4 4h10M15 12l-4 4 4 4 4-4M79 12l-4 4 4 4 4-4"/>
-    <path d="M25 21l8-2 7 4-6-10-2-8 9 6m28 10-8-2-7 4 6-10 2-8-9 6" stroke="#926b47"/>
-    <path d="M47 1l8 13-8 17-8-17z" fill="#341923"/>
-    <path d="M47 7l4 7-4 9-4-9z" fill="#77dbe1" stroke="#77dbe1"/>
-    <path d="M47 7v16l4-9z" fill="#30777c" stroke="none"/>
+  <svg viewBox="0 0 360 60" fill="none" stroke-linejoin="round">
+    <defs>
+      <linearGradient id="alloy" x2="0.24" y2="1">
+        <stop stop-color="#fff5c8"/><stop offset=".34" stop-color="#e7c47b"/>
+        <stop offset=".55" stop-color="#9d6834"/><stop offset=".8" stop-color="#e7c783"/><stop offset="1" stop-color="#604729"/>
+      </linearGradient>
+      <linearGradient id="ion"><stop stop-color="#2158df" stop-opacity="0"/><stop offset=".48" stop-color="#459aff"/><stop offset="1" stop-color="#8ffaff"/></linearGradient>
+      <radialGradient id="arc"><stop stop-color="#b6ffff"/><stop offset=".16" stop-color="#22dcff"/><stop offset=".5" stop-color="#1663f7" stop-opacity=".58"/><stop offset="1" stop-color="#0d4fff" stop-opacity="0"/></radialGradient>
+      <g id="blade">
+        <path d="M1 34H68L83 25H133L153 31" stroke="url(#ion)" stroke-width="1.3"/>
+        <path d="M12 37H79L90 30H119L133 38H148" stroke="url(#ion)" opacity=".55"/>
+        <path d="M19 11L114 19Q136 19 155 32L121 23Q63 23 19 11Z" fill="url(#alloy)"/>
+        <path d="M67 11L135 15L164 30L126 18Z" fill="#eed298"/>
+        <path d="M95 44L141 34L168 42L177 54L144 40Z" fill="url(#alloy)"/>
+        <path d="M101 42L145 37L160 41" stroke="#fff4bf" stroke-width=".8"/>
+        <path d="M140 5L166 17L158 29L175 53L149 31L155 20Z" fill="url(#alloy)" stroke="#d8ae6d" stroke-width=".6"/>
+        <path d="M143 8L162 18L154 28L156 19Z" fill="#fff1bc"/>
+        <path d="M156 33L174 50L162 28L167 19" stroke="#66e5ff" stroke-width="1.5"/>
+        <path d="M115 30L132 27L146 31L132 33Z" fill="#2f86ff"/>
+        <path d="M117 30L133 29L138 31Z" fill="#b9ffff"/>
+        <circle cx="69" cy="34" r="1.7" fill="#73e8ff"/>
+      </g>
+    </defs>
+    <ellipse cx="180" cy="30" rx="84" ry="30" fill="url(#arc)"/>
+    <use href="#blade"/><use href="#blade" transform="translate(360 0) scale(-1 1)"/>
+    <path d="M180 1L196 25L180 59L164 25Z" fill="#082451" stroke="url(#alloy)" stroke-width="2"/>
+    <path d="M180 6L192 25L180 53L168 25Z" fill="#3ec6ff" stroke="#bfffff"/>
+    <path d="M180 6L179 22L168 25Z" fill="#eaffff"/>
+    <path d="M180 6L192 25L179 22Z" fill="#6ff4ff"/>
+    <path d="M192 25L180 53L183 30L179 22Z" fill="#1e77df"/>
+    <path d="M179 22L183 30L180 49L175 30Z" fill="#adffff"/>
+    <path d="M173 17L180 11L188 19L180 5Z" fill="#fff" opacity=".6"/>
   </svg>
 </div>
 <section id="play" aria-label="Trening NDX"></section>
@@ -359,14 +408,14 @@ const Trening = (() => {
   const style = `<style>
     #play .tr-line {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
     #play .tr-meter {display:flex;gap:4px;margin:10px 0 15px}
-    #play .tr-meter span {height:6px;flex:1;background:var(--line);clip-path:polygon(0 50%,3px 0,calc(100% - 3px) 0,100% 50%,calc(100% - 3px) 100%,3px 100%)}
-    #play .tr-meter .done {background:var(--gold)}
-    #play .tr-meter .current {background:var(--blue)}
+    #play .tr-meter span {height:6px;flex:1;background:#203956;clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%)}
+    #play .tr-meter .done {background:linear-gradient(90deg,#a4773c,#ffdf94)}
+    #play .tr-meter .current {background:linear-gradient(90deg,#459aff,#80fbff)}
     #play .tr-figure {margin:8px 0 0;font-variant-numeric:tabular-nums}
     #play .tr-figure svg {display:block;width:100%;height:auto;max-height:360px}
     #play .tr-note {color:var(--sub);font-size:13px;line-height:1.55;margin:10px 0}
     #play .tr-input {display:flex;align-items:center;gap:12px;margin:8px 0 12px}
-    #play .tr-input input {min-width:0;width:100%;background:var(--bg);color:var(--ink);border:1px solid #896649;border-radius:4px;font-size:20px;padding:12px;box-shadow:inset 0 2px 6px #0008;box-sizing:border-box;caret-color:var(--blue)}
+    #play .tr-input input {min-width:0;width:100%;background:#050b19;color:var(--ink);border:1px solid #347ec8;border-radius:4px;font-size:20px;padding:12px;box-shadow:inset 0 0 13px #13479854;box-sizing:border-box;caret-color:var(--blue)}
     #play .tr-box {min-width:0}
     #play .tr-box button {width:100%;min-height:44px}
     #play .tr-alert {color:var(--red);font-size:14px}
