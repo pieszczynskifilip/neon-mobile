@@ -19,16 +19,17 @@
     '<div class="tripCard"><div class="tripHead"><h2>Dojazd</h2><button id="swapPoint" type="button">Zamień ↕</button></div>'+
     '<form id="trip" autocomplete="off"><label>Skąd<input id="origin" placeholder="Bieżąca lokalizacja w mapach" maxlength="160" autocomplete="off"></label>'+
     '<label>Dokąd<input id="destination" placeholder="Adres, przystanek lub lokal" maxlength="160" autocomplete="off" required></label>'+
+    '<datalist id="warsawStops"></datalist><div id="rides" hidden role="status" aria-atomic="true"></div>'+
     '<div class="tripModes"><button type="submit">Komunikacja</button><button type="button" id="byCar">Auto</button><button type="button" id="onFoot">Pieszo</button></div>'+
     '<div class="tripMore"><button id="jak" type="button">Jakdojade ↗</button><button type="button" id="clearTrip">Wyczyść</button></div>'+
-    '<p class="tripNote" id="tripStatus" role="status"></p></form></div>'+
-    '<div id="rides" role="group" aria-label="Przewoźnicy"></div>';
+    '<p class="tripNote" id="tripStatus" role="status"></p></form></div>';
   const from=id('origin'),to=id('destination'),note=id('tripStatus'),atlas=id('atlas');
   const menu=root.querySelector('.mapSwitch');
   const layers=[['traffic','Korki'],['satellite','Chmury'],['rain','Deszcz'],['food','Jedzenie']];
   const localName=()=>city&&city.name!=='Moja okolica'?city.name:'';
   const place=v=>v.trim()+(v.trim() && localName() && !v.includes(',') && !v.toLowerCase().includes(localName().toLowerCase())?', '+localName():'');
-  const warsaw=()=>city&&(cityPath(city.name)==='warszawa'||(city.lat>52.09&&city.lat<52.39&&city.lon>20.84&&city.lon<21.23));
+  const inWarsaw=(lat,lon)=>lat>52.09&&lat<52.39&&lon>20.84&&lon<21.23;
+  const warsaw=()=>city&&(cityPath(city.name)==='warszawa'||inWarsaw(city.lat,city.lon));
   const address=()=>from.value.trim() ? place(from.value) : localName();
   function message(t=''){note.textContent=t}
   function navigate(mode){
@@ -53,12 +54,11 @@
   };
   id('swapPoint').onclick=()=>{
     [from.value,to.value]=[to.value,from.value];
+    showFares();
     message(to.value?'':'Wpisz drugi punkt.');if(!to.value)to.focus();
   };
-  id('clearTrip').onclick=()=>{from.value=to.value='';message();};
-  id('trip').oninput=()=>message();
-  const bolt=link('Bolt ↗','https://bolt.eu/pl-pl/rides/');
-  id('rides').append(link('Uber ↗','https://www.uber.com/global/pl/price-estimate/'),bolt);
+  id('clearTrip').onclick=()=>{from.value=to.value='';message();showFares()};
+  id('trip').oninput=()=>{message();showFares()};
   const copy=button('Kopiuj cel',async()=>{
     if(!to.value.trim()){message('Najpierw wpisz cel.');return}
     try{await navigator.clipboard.writeText(place(to.value));message('Cel skopiowany.')}
@@ -73,6 +73,64 @@
     ["McDonald’s Warsaw Hub","Rondo Daszyńskiego 2",52.2295,20.9841,"mcdonalds-warsaw-hub/A3-toypdQICw6xE-OSGmJw"],
     ["Charlotte Wilanów","Krzysztofa Kieślowskiego 7",52.1638,21.0793,"charlotte-wilanow/PPNhiZVOR3imSFrmdJ0S9A"]
   ];
+  // Punkty i dystans są rozpoznawane lokalnie. Brak zapytań z adresami trasy.
+  const stops=[
+    ['Dworzec Centralny',52.2288,21.0033,'Warszawa Centralna','Centralny'],
+    ['Dworzec Zachodni',52.2189,20.9606,'Warszawa Zachodnia','Zachodni'],
+    ['Dworzec Wschodni',52.2517,21.0522,'Warszawa Wschodnia','Wschodni'],
+    ['Lotnisko Chopina',52.1658,20.9672,'WAW','Lotnisko Chopina w Warszawie'],
+    ['Metro Centrum',52.2305,21.0108,'Centrum'],
+    ['Pałac Kultury i Nauki',52.2317,21.0064,'PKiN','Pałac Kultury'],
+    ['Stadion Narodowy',52.2394,21.0456,'PGE Narodowy'],
+    ['Rynek Starego Miasta',52.2497,21.0122,'Stare Miasto','Starówka'],
+    ...places.map(([name,street,lat,lon])=>[street,lat,lon,name])
+  ];
+  const lookup=new Map(),rides=id('rides');
+  const stopKey=s=>cityPath(s.trim().replace(/,?\s+warszawa$/i,''));
+  for(const [name,lat,lon,...aliases] of stops){
+    const option=el('option','');option.value=name;id('warsawStops').append(option);
+    for(const text of [name,...aliases])lookup.set(stopKey(text),[lat,lon]);
+  }
+  let home=null;
+  function pointOf(text){
+    const s=text.trim();
+    if(!s)return null;
+    if(home?.street && s===home.street.trim())return [home.lat,home.lon];
+    const pair=s.match(/^(\d{2}(?:\.\d+)?)\s*,\s*(\d{2}(?:\.\d+)?)$/);
+    return pair?[Number(pair[1]),Number(pair[2])]:lookup.get(stopKey(s));
+  }
+  // Własne przedziały budżetowe, nie taryfa. Punkty odniesienia i ograniczenia w GranieTV/README.md.
+  const bands=[[1.5,12,25],[3.5,15,30],[5,20,35],[7,25,45],[9,30,50],[12,35,60],[16,40,75]];
+  const price=km=>{
+    const band=bands.find(row=>km<=row[0]);
+    return band?band[1]+'–'+band[2]+' zł':'';
+  };
+  function fareTo(end){
+    const start=from.value.trim()?pointOf(from.value):city?.name==='Moja okolica'?[city.lat,city.lon]:null;
+    if(!warsaw()||!start||!end||!inWarsaw(...start)||!inWarsaw(...end))return null;
+    const km=Math.round(Math.hypot((start[0]-end[0])*111.3,(start[1]-end[1])*68.3)*10)/10;
+    if(km<0.2||!price(km))return null;
+    return {range:price(km),distance:km.toLocaleString('pl-PL')+' km w linii prostej'};
+  }
+  function showFares(){
+    rides.replaceChildren();rides.hidden=!warsaw();
+    if(rides.hidden)return;
+    const fare=fareTo(pointOf(to.value));
+    const label=el('div','UberX','fareHead');
+    rides.append(label);
+    if(fare){
+      label.append(el('strong',fare.range));
+      rides.append(el('small','Szacunek · '+fare.distance+'. Cena w aplikacji może się różnić.'));
+    }else{
+      label.append(el('span','Warszawa · przykłady'));
+      const line=el('div','','fareBands');
+      for(const km of [3,6,10]){
+        const col=el('div',km+' km');col.append(el('b',price(km)));line.append(col);
+      }
+      rides.append(line,el('small','Orientacyjnie według odległości między punktami. Cena w aplikacji może się różnić.'));
+    }
+  }
+  window.neonFareTo=fareTo;
   function frame(title,src){
     const map=el('iframe','');map.title=title;map.allowFullscreen=true;
     map.referrerPolicy='no-referrer';map.src=src;return map;
@@ -101,7 +159,7 @@
     if(selected){
       const action=el('div','','mapTools');
       action.append(link('Menu i dostawa ↗','https://www.ubereats.com/pl/store/'+selected[4]),button('Dojazd tutaj',()=>{
-        to.value=selected[1]+', Warszawa';message(selected[0]);to.scrollIntoView({block:'center'});
+        to.value=selected[1]+', Warszawa';showFares();message(selected[0]);to.scrollIntoView({block:'center'});
       }));
       atlas.append(action);
     }
@@ -141,7 +199,12 @@
   window.neonDroga=(value,profile=null)=>{
     city=value;
     selected=null;layer='';from.value=profile?.street||'';to.value='';message();
-    bolt.href=warsaw()?'https://bolt.eu/pl-pl/cities/warsaw/':'https://bolt.eu/pl-pl/rides/';
+    home=profile;
+    for(const field of [from,to]){
+      if(warsaw())field.setAttribute('list','warsawStops');
+      else field.removeAttribute('list');
+    }
+    showFares();
     draw();
   };
   window.neonTripPause=()=>{if(layer){layer='';draw()}};
