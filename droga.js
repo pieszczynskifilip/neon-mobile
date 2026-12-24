@@ -85,6 +85,16 @@
     ['Rynek Starego Miasta',52.2497,21.0122,'Stare Miasto','Starówka'],
     ...places.map(([name,street,lat,lon])=>[street,lat,lon,name])
   ];
+  // Indeksy pierwszych punktów są wspólne z macierzą tras. Prywatne punkty dopisujemy na końcu.
+  if(location.protocol==='file:'&&Array.isArray(window.neonFood)){
+    const history=window.neonFood.filter(p=>Array.isArray(p)&&typeof p[0]==='string'&&typeof p[1]==='string'&&
+      Number.isFinite(p[2])&&Number.isFinite(p[3])&&Math.abs(p[2])<84&&Math.abs(p[3])<=180&&
+      typeof p[4]==='string'&&(p[4]===''||/^[\w%-]+\/[\w-]+$/.test(p[4]))).map(p=>[...p.slice(0,5),p[5]===2?2:1,p[6]]);
+    const saved=history.filter(p=>inWarsaw(p[2],p[3]));
+    window.neonDining=history;
+    places.splice(0,places.length,...saved,...places.filter(p=>!saved.some(q=>q[4]===p[4])));
+    stops.push(...saved.map(([name,street,lat,lon])=>[street,lat,lon,name]));
+  }
   const lookup=new Map(),rides=id('rides');
   const stopKey=s=>cityPath(s.trim().replace(/,?\s+warszawa$/i,''));
   for(const [name,lat,lon,...aliases] of stops){
@@ -139,12 +149,13 @@
     if(warsaw()){
       const list=el('div','','foodList');
       const dist=entry=>Math.hypot((entry[2]-city.lat)*111,(entry[3]-city.lon)*68);
-      const near=places.slice().sort((a,b)=>dist(a)-dist(b));
+      const near=places.slice().sort((a,b)=>Number(!!b[5])-Number(!!a[5])||dist(a)-dist(b));
       if(!selected)selected=near[0];
       atlas.append(el('p','Wybrane lokale z Uber Eats. Wybierz lokal, by zobaczyć jego punkt. Dostawę, cenę i godziny sprawdzisz u dostawcy.','tripNote'));
       for(const p of near){
         const item=button(p[0],()=>{selected=p;draw()});
-        item.append(el('small',p[1]));item.setAttribute('aria-pressed',String(selected===p));list.append(item);
+        const time=p[6]?.cancelled?'Anulowane · ':p[6]?.high?'Szac. '+p[6].low+'–'+p[6].high+' min · ':p[5]?'Z zamówień · ':'';
+        item.append(el('small',time+p[1]+(p[5]===2?' · okolica':'')));item.setAttribute('aria-pressed',String(selected===p));list.append(item);
       }
       atlas.append(list);
     }
@@ -153,29 +164,37 @@
     atlas.append(frame(selected?selected[0]:'Okolica na OpenStreetMap',url));
     if(selected){
       const action=el('div','','mapTools');
-      action.append(link('Menu i dostawa ↗','https://www.ubereats.com/pl/store/'+selected[4]),button('Dojazd tutaj',()=>{
+      if(selected[4])action.append(link('Menu i dostawa ↗','https://www.ubereats.com/pl/store/'+selected[4]));
+      action.append(button('Dojazd tutaj',()=>{
         to.value=selected[1]+', Warszawa';showFares();message(selected[0]);to.scrollIntoView({block:'center'});
       }));
       atlas.append(action);
     }
     const near=el('p','Mapa © OpenStreetMap. ','tripNote');near.append(link('Otwórz mapę ↗','https://www.openstreetmap.org/?mlat='+lat+'&mlon='+lon+'#map=16/'+lat+'/'+lon));atlas.append(near);
   }
-  function draw(){
+  function draw(external=false){
     window.neonSky?.stop();
-    const active=layer==='windy'?'satellite':layer;
+    window.neonTraffic?.stop();
+    const active=layer;
     for(const item of menu.children)item.setAttribute('aria-pressed',String(item.dataset.layer===active));
     atlas.replaceChildren();atlas.hidden=!layer;
     if(!layer)return;
     const close=button('Zamknij ×',()=>{layer='';draw()});
     const heading=el('div','','tripHead');heading.append(el('h2',layers.find(x=>x[0]===active)[1]),close);atlas.append(heading);
-    if(layer==='windy')heading.insertBefore(button('Model',()=>{layer='satellite';draw()}),close);
+    if(external){
+      const back=button(layer==='traffic'?'Utrudnienia':'Model',()=>draw());
+      back.id='ownLayer';heading.insertBefore(back,close);
+    }
     if(layer==='food'){restaurants();return}
     if(!city){atlas.append(el('p','Najpierw wybierz miejscowość.','tripNote'));return}
-    if(layer==='satellite'&&window.neonSkyStart){
-      window.neonSkyStart(city,atlas,heading,()=>{layer='windy';draw()});
+    if(!external&&(layer==='satellite'||layer==='rain')&&window.neonSkyStart){
+      window.neonSkyStart(city,atlas,heading,()=>draw(true),layer==='rain'?'rain':'cloud');
       return;
     }
-    const {lat,lon}=city,traffic=layer==='traffic',sat=layer==='satellite'||layer==='windy';
+    if(!external&&layer==='traffic'&&window.neonTrafficStart){
+      window.neonTrafficStart(city,atlas,heading,()=>draw(true));return;
+    }
+    const lat=+city.lat.toFixed(2),lon=+city.lon.toFixed(2),traffic=layer==='traffic',sat=layer==='satellite';
     const src=traffic?params('https://embed.waze.com/pl/iframe',{zoom:12,lat,lon}):
       params('https://embed.windy.com/embed.html',{type:'map',location:'coordinates',metricRain:'mm',metricTemp:'°C',metricWind:'km/h',zoom:8,overlay:sat?'satellite':layer,product:sat?'satellite':'ecmwf',level:'surface',lat,lon,detailLat:lat,detailLon:lon,marker:'true'});
     const target=traffic?params('https://www.waze.com/pl/livemap/directions',{latlng:lat+','+lon,zoom:12}):
@@ -192,7 +211,7 @@
     food:'M4 3v6a3 3 0 0 0 6 0V3M7 3v18M19 3c-3 1-5 5-5 10h5m0-10v18'
   };
   for(const [key,name] of layers){
-    const b=button(name,()=>{layer=layer===key||key==='satellite'&&layer==='windy'?'':key;draw()});
+    const b=button(name,()=>{layer=layer===key?'':key;draw()});
     const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
     const mark=document.createElementNS(icon.namespaceURI,'path');mark.setAttribute('d',marks[key]);
     icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');icon.append(mark);b.prepend(icon);
@@ -210,4 +229,105 @@
     draw();
   };
   window.neonTripPause=()=>{if(layer){layer='';draw()}};
+})();
+
+// Zdarzenia na drogach krajowych. Bieżące prędkości uliczne są w osobnym widoku Waze.
+(()=>{
+  'use strict';
+  const R=6378137,rad=Math.PI/180;
+  const x=lon=>R*lon*rad,y=lat=>R*Math.asinh(Math.tan(lat*rad));
+  const round=v=>Math.round(v*100)/100;
+  const clock=new Intl.DateTimeFormat('pl-PL',{timeZone:'Europe/Warsaw',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  const make=(tag,label,cls)=>{const a=document.createElement(tag);a.textContent=label;if(cls)a.className=cls;return a};
+  function roadImage(lat,lon,dx,dy,tv){
+    const box=[x(lon-dx),y(lat-dy),x(lon+dx),y(lat+dy)];
+    const width=tv?1440:480,height=Math.round(width*(box[3]-box[1])/(box[2]-box[0]));
+    const params=new URLSearchParams({SERVICE:'WMS',VERSION:'1.3.0',REQUEST:'GetMap',LAYERS:'utrudnienia_kpd',
+      STYLES:'',CRS:'EPSG:3857',BBOX:box.map(n=>n.toFixed(3)).join(','),WIDTH:width,HEIGHT:height,FORMAT:'image/png',TRANSPARENT:'TRUE'});
+    return 'https://mapy.geoportal.gov.pl/wss/service/utrudnienia?'+params;
+  }
+  window.neonTrafficStart=(city,atlas,heading,externalCallback)=>{
+    window.neonTraffic?.stop();
+    const tv=!!window.neonSkyMap,lat0=round(city.lat),lon0=round(city.lon);
+    const warsaw=city.name==='Warszawa'||(lat0>52.09&&lat0<52.39&&lon0>20.84&&lon0<21.23);
+    const zones=[['Okolica',lat0,lon0]];
+    if(warsaw)zones.push(['Centrum',52.231,21.007],['Mosty',52.243,21.033],['Chopina',52.17,20.973]);
+    const live=make('button','Waze');live.id='roadLive';live.type='button';live.onclick=()=>externalCallback();
+    live.setAttribute('aria-label','Zobacz ruch na żywo w Waze');heading.insertBefore(live,heading.lastChild);
+    const root=make('div','');root.id='trafficView';atlas.append(root);
+    root.innerHTML='<div class="skyWorld"></div><div class="roadControls"><div id="trafficPlaces" role="group" aria-label="Obszar mapy"></div>'+
+      '<button id="roadZoom" type="button" aria-label="Powiększenie mapy"></button></div>'+
+      '<div class="roadNote">GDDKiA · utrudnienia na drogach krajowych. Ruch na ulicach sprawdzisz w Waze.</div>';
+    const world=root.querySelector('.skyWorld'),areas=root.querySelector('#trafficPlaces'),zoom=root.querySelector('#roadZoom');
+    if(warsaw){
+      // TomTom Traffic Index 2025, Warsaw, obszar miejski, 10 km. Wartości w sekundach.
+      const typical=make('div','','roadTimes');
+      typical.append(make('strong','Warszawa · 10 km'),make('small','TomTom 2025 · typowe czasy'));
+      const bars=make('div','','roadBars');
+      for(const [label,s] of [['Średnio',1463],['Szczyt rano',1651],['Szczyt po poł.',2045]]){
+        const col=make('div',label),bar=make('i','');
+        bar.style.setProperty('--roadTime',(100*s/2045).toFixed(1)+'%');
+        col.append(make('b',Math.floor(s/60)+' min '+String(s%60).padStart(2,'0')+' s'),bar);bars.append(col);
+      }
+      typical.append(bars);root.append(typical);
+    }
+    let active=0,close=false,closed=false,restore,picture,timeout,refresh;
+    function release(){
+      clearTimeout(timeout);clearTimeout(refresh);
+      if(picture){
+        picture.onload=picture.onerror=null;picture.removeAttribute('src');picture=null;
+      }
+      restore?.();restore=null;
+    }
+    function display(n){
+      if(closed)return;
+      release();world.replaceChildren();
+      active=(n+zones.length)%zones.length;
+      const [name,lat,lon]=zones[active],scale=close ? .5 : 1;
+      const dy=.12*scale,dx=(tv ? .34 : .19)*scale;
+      Array.from(areas.children).forEach((b,j)=>b.setAttribute('aria-pressed',String(j===active)));
+      zoom.setAttribute('aria-pressed',String(close));zoom.textContent=close?'−':'+';
+      zoom.setAttribute('aria-label',close?'Oddal mapę':'Przybliż mapę');
+      const stamp=make('div','','cloudStamp'),time=make('small','Pobieram utrudnienia…');
+      time.setAttribute('role','status');
+      stamp.append(make('b',active===0&&city.name!=='Moja okolica'?city.name:name),time);
+      const img=picture=new Image();img.className='roadData';img.alt='';img.hidden=true;
+      img.referrerPolicy='no-referrer';img.decoding='async';world.append(img,stamp);
+      restore=window.neonSkyMap?.(world,{lat,lon,dx,dy});
+      if(!restore)window.neonRoadBase?.(world,lat,lon,dx,dy);
+      function finish(ok){
+        if(closed||img!==picture)return;
+        clearTimeout(timeout);img.onload=img.onerror=null;
+        if(ok){
+          img.hidden=false;time.textContent='GDDKiA · odczyt '+clock.format(Date.now());
+        }else{
+          img.removeAttribute('src');time.textContent='Brak danych GDDKiA';
+          const error=make('div','Nie udało się pobrać utrudnień. Możesz włączyć Waze.','cloudMessage');
+          const again=make('button','Ponów');again.type='button';again.onclick=()=>display(active);
+          error.append(again);world.append(error);
+        }
+        if(!document.hidden)refresh=setTimeout(()=>display(active),300000);
+      }
+      if(!restore&&!world.querySelector('.skyTiles')){time.textContent='Brak podkładu mapy · wybierz Waze';return}
+      img.onload=()=>finish(img.naturalWidth>0);img.onerror=()=>finish(false);
+      timeout=setTimeout(()=>finish(false),12000);img.src=roadImage(lat,lon,dx,dy,tv);
+    }
+    zones.forEach(([name],n)=>{
+      const b=make('button',name);b.type='button';b.onclick=()=>display(n);areas.append(b);
+    });
+    zoom.onclick=()=>{close=!close;display(active)};
+    const visibility=()=>{if(document.hidden)clearTimeout(refresh);else display(active)};
+    document.addEventListener('visibilitychange',visibility);
+    window.neonTraffic={key(k){
+      if(k==='Left'||k==='Right'||k==='L'||k==='R'){display(active+(k==='Right'||k==='R'?1:-1));return true}
+      if(k==='A'){zoom.click();return true}
+      if(k==='X'){live.click();return true}
+      return false;
+    },stop(){
+      if(closed)return;
+      closed=true;document.removeEventListener('visibilitychange',visibility);release();
+      live.remove();root.remove();window.neonTraffic=null;
+    }};
+    display(0);
+  };
 })();

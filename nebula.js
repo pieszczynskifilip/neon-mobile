@@ -1,7 +1,6 @@
 // Rysunkowa warstwa prognozy. Dane sterują gęstością i piętrem, kształty są umowne.
 (()=>{
  'use strict';
- const mix=(a,b,t)=>a+(b-a)*t;
  const clamp=x=>Math.max(0,Math.min(1,x));
  const smooth=x=>clamp(x)**2*(3-2*clamp(x));
  const glyphs=[
@@ -47,25 +46,133 @@
    c.quadraticCurveTo(-.1,.12,-1,0);c.quadraticCurveTo(-.1,-.12,0,-1.45);
    c.fillStyle='#ffeab0';c.fill();c.restore();
  }
+ // Krople i barwy pokazują interpolowaną prognozę godzinową.
+ const droplet=new Path2D('M0 -21 C-3 -12 -15 -3 -15 5 C-15 24 15 24 15 5 C15 -3 3 -12 0 -21 Z');
+ const glint=new Path2D('M-3 -9 Q-11 0 -10 6 M-8 10 L-7 11');
+ const rim=new Path2D('M-5 15 Q9 18 12 6');
+ function drop(c,x,y,size){
+   c.save();c.translate(x,y);c.scale(size,size);c.rotate(.19);
+   c.lineJoin=c.lineCap='round';
+   c.fillStyle='#061d3a9c';c.translate(1,3);c.fill(droplet);c.translate(-1,-3);
+   c.strokeStyle='#05233e';c.lineWidth=5;c.stroke(droplet);
+   const g=c.createLinearGradient(-7,-12,8,17);
+   g.addColorStop(0,'#acfaff');g.addColorStop(.4,'#37d5fb');
+   g.addColorStop(.77,'#187ad6');g.addColorStop(1,'#153e92');
+   c.fillStyle=g;c.fill(droplet);
+   c.lineWidth=1.6;c.strokeStyle='#b5ffff';c.stroke(droplet);
+   c.lineWidth=2.6;c.strokeStyle='#fff';c.stroke(glint);
+   c.lineWidth=1.6;c.strokeStyle='#52f5ee';c.stroke(rim);
+   c.restore();
+ }
+ // Interpolacja Hermite'a z ograniczonymi stycznymi. Wartości między
+ // sąsiednimi węzłami pozostają w ich zakresie, bez sztucznych maksimów.
+ function curve(row,start,u){
+   const i=Math.min(3,Math.floor(u)),t=u-i,k=start+i;
+   const a=row[k]-row[k-(i?1:0)],b=row[k+1]-row[k],d=row[k+(i<3?2:1)]-row[k+1];
+   const m=a*b>0?2*a*b/(a+b):0,n=b*d>0?2*b*d/(b+d):0;
+   return row[k]+t*(m+t*(3*b-2*m-n+t*(m+n-2*b)));
+ }
+ function surface(grid,key,w,h){
+   const values=grid.map(v=>v[key]);
+   if(values.length!==25||!values.every(v=>Number.isFinite(v)&&v>=0&&(key==='mm'||v<=100)))throw Error('Brak wartości w siatce prognozy');
+   const data=new Float32Array(w*h),col=new Float64Array(5);
+   for(let x=0;x<w;x++){
+     for(let row=0;row<5;row++)col[row]=curve(values,5*row,x*4/(w-1));
+     for(let y=0;y<h;y++)data[y*w+x]=curve(col,0,y*4/(h-1));
+   }
+   return data;
+ }
+ const contours={mm:[.1,1,3],percent:[25,60,85]};
+ function zones(canvas,c,grid,field){
+   // Niewielka tekstura dla obszarów, rysunki bezpośrednio w rozdzielczości mapy.
+   const w=canvas.width/canvas.height>1.5?449:321,h=w===449?257:321;
+   const layer=canvas.ownerDocument.createElement('canvas');
+   layer.width=w;layer.height=h;
+   const ctx=layer.getContext('2d'),image=ctx.createImageData(w,h),pixels=image.data;
+   const rain=field!=='cover',amount=field==='mm',limits=amount?contours.mm:contours.percent;
+   const values=surface(grid,field,w,h);
+   const mask=values.includes(0)?new Uint8ClampedArray(w*h):null;
+   const at=(u,v)=>Math.round(clamp(v)*(h-1))*w+Math.round(clamp(u)*(w-1));
+   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+     const i=y*w+x,k=i*4,val=values[i];
+     const coverage=smooth(val*(amount?12:.18));
+     if(mask)mask[i]=255*coverage;
+     if(!coverage)continue;
+     const level=amount?Math.sqrt(val/(val+1.6)):val/100;
+     // Lokalny gradient pozwala zachować szerokość konturu przy różnej
+     // intensywności zjawiska. Jednolite obszary pozostają bez obwódki.
+     const du=values[i+(x<w-1?1:0)]-values[i-(x?1:0)];
+     const dv=values[i+(y<h-1?w:0)]-values[i-(y?w:0)];
+     const width=Math.sqrt(du*du+dv*dv);
+     const delta=Math.min(Math.abs(val-limits[0]),Math.abs(val-limits[1]),Math.abs(val-limits[2]));
+     const line=width>1e-6?smooth(1-delta/width)*smooth(width/(amount?.002:.22)):0;
+     const band=(val>=limits[0])+(val>=limits[1])+(val>=limits[2]);
+     if(rain){
+       pixels[k]=20+90*smooth((level-.62)*2.8)+116*line;
+       pixels[k+1]=105+156*level+76*line;
+       pixels[k+2]=255-42*level+32*line;
+       pixels[k+3]=(41+60*level+11*band+110*line)*coverage;
+     }else{
+       pixels[k]=72+108*level+93*line;
+       pixels[k+1]=172+36*level+71*line;
+       pixels[k+2]=255;
+       pixels[k+3]=(54*level+10*band+153*line)*coverage;
+     }
+   }
+   ctx.putImageData(image,0,0);c.drawImage(layer,0,0,canvas.width,canvas.height);
+   return {
+     sample:(x,y)=>values[at(x,y)],
+     finish(){
+       if(!mask)return;
+       // Nie rozciągaj ikon na całkowicie pogodne bądź suche miejsca.
+       for(let i=0;i<mask.length;i++)pixels[i*4+3]=mask[i];
+       ctx.putImageData(image,0,0);
+       c.save();c.globalCompositeOperation='destination-in';
+       c.drawImage(layer,0,0,canvas.width,canvas.height);c.restore();
+     }
+   };
+ }
+ window.paintRain=(canvas,cells,phase=0,field='mm')=>{
+   const w=canvas.width,h=canvas.height,c=canvas.getContext('2d');
+   if(!c||!w||!h)return;
+   c.clearRect(0,0,w,h);
+   const grid=cells.flat();
+   if(grid.length===25&&grid.every(v=>v[field]===0))return;
+   const area=zones(canvas,c,grid,field);
+   // Szansa opadu może być dodatnia nawet przy prognozie 0 mm.
+   if(field==='probability'){area.finish();return}
+   const positions=[[.11,.34],[.49,.28],[.86,.19],[.24,.55],[.76,.48],[.12,.82],[.52,.74],[.85,.80]];
+   for(const [i,[u,v]] of positions.entries()){
+     const x=Math.round((w-1)*u),y=Math.round((h-1)*v);
+     const value=area.sample(u,v);
+     const density=field==='mm'?Math.sqrt(value/(value+1.6)):value/100;
+     if(density<.13)continue;
+     const size=Math.min(w,h)*(.0009+.0008*density);
+     drop(c,x,y+size*2*Math.sin(phase+i),size);
+   }
+   area.finish();
+ };
  window.paintClouds=(canvas,cells,phase=0)=>{
    const w=canvas.width,h=canvas.height,c=canvas.getContext('2d');
    if(!c||!w||!h)return;
    const grid=cells.flat();
    c.clearRect(0,0,w,h);
-   if(!grid.some(v=>v.cover>0))return;
+   if(grid.length===25&&grid.every(v=>v.cover===0))return;
+   const area=zones(canvas,c,grid,'cover');
    let seed=1274;
    const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
-   function sample(u,v,key){
-     const x=clamp(u)*2,y=clamp(v)*2,i=x>=1?1:0,j=y>=1?1:0,p=3*j+i;
-     return clamp(mix(mix(grid[p][key],grid[p+1][key],x-i),mix(grid[p+3][key],grid[p+4][key],x-i),y-j)/100);
+   const layers=['low','mid','high'].map(key=>grid.map(v=>v[key]));
+   function sample(u,v,values){
+     const col=[0,5,10,15,20].map(start=>curve(values,start,clamp(u)*4));
+     return curve(col,0,clamp(v)*4)/100;
    }
    const cols=w/h>1.5?5:3,dx=w/cols,dy=h/4;
    c.save();
    for(let row=0;row<4;row++)for(let col=-1;col<=cols;col++){
      const x=(col+.32+.45*(row%2)+.34*(rand()-.5)+.042*phase)*dx;
      const y=(row+.67+.58*(rand()-.5)-.017*phase+(row===0?.19:row===3?-.20:0))*dy;
-     const amount=sample(x/w,y/h,'cover'),hi=sample(x/w,y/h,'high');
-     const low=sample(x/w,y/h,'low'),mid=sample(x/w,y/h,'mid');
+     const amount=area.sample(x/w,y/h)/100;
+     const [low,mid,hi]=layers.map(values=>sample(x/w,y/h,values));
      const airy=hi/(low+mid+hi+.01);
      const presence=smooth((amount-.67*rand()+.04)/.28)*smooth(amount*14);
      const width=dx*(.37+.49*rand())*(.63+.37*Math.sqrt(amount));
@@ -82,14 +189,6 @@
      }
    }
    c.restore();
-   if(grid.some(v=>v.cover===0)){
-     // Zupełnie pogodne komórki pozostają czyste także na granicy rysunku.
-     const image=c.getImageData(0,0,w,h);
-     for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-       const i=(y*w+x)*4+3;
-       if(image.data[i])image.data[i]*=smooth(sample(x/(w-1),y/(h-1),'cover')*12);
-     }
-     c.putImageData(image,0,0);
-   }
+   area.finish();
  };
 })();
