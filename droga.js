@@ -22,7 +22,7 @@
     '<div class="tripModes"><button type="submit">Komunikacja</button><button type="button" id="byCar">Auto</button><button type="button" id="onFoot">Pieszo</button></div>'+
     '<div class="tripMore"><button id="jak" type="button">Jakdojade ↗</button><button type="button" id="clearTrip">Wyczyść</button></div>'+
     '<p class="tripNote" id="tripStatus" role="status"></p></form></div>'+
-    '<details id="rides"><summary>Uber i Bolt <span>Sprawdź ceny</span></summary><div id="rideBody"></div></details>';
+    '<div id="rides" role="group" aria-label="Przewoźnicy"></div>';
   const from=id('origin'),to=id('destination'),note=id('tripStatus'),atlas=id('atlas');
   const menu=root.querySelector('.mapSwitch');
   const layers=[['traffic','Korki'],['satellite','Chmury'],['rain','Deszcz'],['food','Jedzenie']];
@@ -52,56 +52,19 @@
     open(params(url+(a?part(a):'PunktA')+'/'+part(b),data));
   };
   id('swapPoint').onclick=()=>{
-    [from.value,to.value]=[to.value,from.value];resetOffers();
+    [from.value,to.value]=[to.value,from.value];
     message(to.value?'':'Wpisz drugi punkt.');if(!to.value)to.focus();
   };
-  id('clearTrip').onclick=()=>{from.value=to.value='';message();resetOffers()};
-  root.querySelector('#trip').oninput=()=>{message();resetOffers()};
-  // Ceny widoczne wyłącznie w ofertach dostawców. Kalkulator niczego nie wysyła.
-  const rides=id('rideBody'),quote=el('p','','tripNote'),boxes=[];
-  const rideTips=el('p','Sprawdź oferty dla tej samej trasy. Wpisz kwoty i czas podjazdu z aplikacji. Dane znikną po zmianie trasy lub po 5 min.','tripNote');
-  const copyMsg=el('span','','tripNote');
+  id('clearTrip').onclick=()=>{from.value=to.value='';message();};
+  id('trip').oninput=()=>message();
+  const bolt=link('Bolt ↗','https://bolt.eu/pl-pl/rides/');
+  id('rides').append(link('Uber ↗','https://www.uber.com/global/pl/price-estimate/'),bolt);
   const copy=button('Kopiuj cel',async()=>{
-    if(!to.value.trim()){copyMsg.textContent='Najpierw wpisz cel.';return}
-    try{await navigator.clipboard.writeText(place(to.value));copyMsg.textContent='Cel skopiowany.'}
-    catch{to.focus();to.select();copyMsg.textContent='Skopiuj zaznaczony cel.'}
+    if(!to.value.trim()){message('Najpierw wpisz cel.');return}
+    try{await navigator.clipboard.writeText(place(to.value));message('Cel skopiowany.')}
+    catch{to.focus();to.select();message('Skopiuj zaznaczony cel.')}
   });
-  const copies=el('div','','tripHead');copies.append(copy,copyMsg);
-  rides.append(rideTips,copies);
-  for(const name of ['Uber','Bolt']){
-    const row=el('div','','bid');
-    const go=link(name+' ↗',name==='Uber'?'https://www.uber.com/global/pl/price-estimate/':'https://bolt.eu/pl-pl/rides/');
-    const inputs=['zł','min'].map((unit,i)=>{
-      const x=el('input','');x.inputMode=i?'numeric':'decimal';x.autocomplete='off';x.placeholder=unit;x.maxLength=7;
-      x.setAttribute('aria-label',name+(i?' czas podjazdu w minutach':' cena w złotych'));return x;
-    });
-    const bid={go,name,inputs,stamp:0};
-    for(const x of inputs)x.oninput=()=>{bid.stamp=Date.now();compare()};
-    boxes.push(bid);row.append(go,...inputs);rides.append(row);
-  }
-  rides.append(quote,el('p','Uber otwiera wycenę. Bolt prowadzi do strony przewoźnika. Dostępność i kwotę potwierdź w aplikacji.','tripNote'));
-  function resetOffers(){
-    for(const b of boxes){b.stamp=0;b.inputs.forEach(i=>i.value='')}
-    quote.textContent=copyMsg.textContent='';
-  }
-  function compare(){
-    const val=(b,i)=>{const raw=b.inputs[i].value.trim().replace(',','.');
-      return (i?/^\d{1,3}$/:/^\d{1,4}(\.\d{1,2})?$/).test(raw)?Math.round(Number(raw)*(i?1:100)):NaN};
-    const lines=[];
-    for(const b of boxes)if(b.stamp&&Date.now()-b.stamp>=300000){
-      b.stamp=0;b.inputs.forEach(x=>x.value='');lines.push('Wycena '+b.name+' wygasła.');
-    }
-    for(const i of [0,1]){
-      const [a,b]=boxes.map(item=>val(item,i));
-      if(!Number.isFinite(a+b)||(!i&&Math.min(a,b)===0))continue;
-      if(a===b){lines.push(i?'Ten sam czas podjazdu.':'Ta sama cena.');continue}
-      const lead=a<b?'Uber':'Bolt',delta=Math.abs(a-b);
-      lines.push(lead+(i?' podjedzie o '+delta+' min wcześniej.':' taniej o '+(delta/100).toFixed(2).replace('.',',')+' zł.'));
-    }
-    quote.textContent=lines.join(' ');
-  }
-  setInterval(()=>{if(!document.hidden && boxes.some(b=>b.stamp))compare()},10000);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)compare()});
+  id('clearTrip').before(copy);
   // Publiczne karty wybranych lokali w katalogu Uber Eats Warszawa.
   // Współrzędne punktów adresowych PRG (zaokrąglone), a nie obszary dostawy.
   const places=[
@@ -138,7 +101,7 @@
     if(selected){
       const action=el('div','','mapTools');
       action.append(link('Menu i dostawa ↗','https://www.ubereats.com/pl/store/'+selected[4]),button('Dojazd tutaj',()=>{
-        to.value=selected[1]+', Warszawa';resetOffers();message(selected[0]);to.scrollIntoView({block:'center'});
+        to.value=selected[1]+', Warszawa';message(selected[0]);to.scrollIntoView({block:'center'});
       }));
       atlas.append(action);
     }
@@ -177,8 +140,8 @@
   }
   window.neonDroga=(value,profile=null)=>{
     city=value;
-    selected=null;layer='';from.value=profile?.street||'';to.value='';resetOffers();message();
-    boxes[1].go.href=warsaw()?'https://bolt.eu/pl-pl/cities/warsaw/':'https://bolt.eu/pl-pl/rides/';
+    selected=null;layer='';from.value=profile?.street||'';to.value='';message();
+    bolt.href=warsaw()?'https://bolt.eu/pl-pl/cities/warsaw/':'https://bolt.eu/pl-pl/rides/';
     draw();
   };
   window.neonTripPause=()=>{if(layer){layer='';draw()}};
