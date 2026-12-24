@@ -78,7 +78,7 @@
     ['Dworzec Centralny',52.2288,21.0033,'Warszawa Centralna','Centralny'],
     ['Dworzec Zachodni',52.2189,20.9606,'Warszawa Zachodnia','Zachodni'],
     ['Dworzec Wschodni',52.2517,21.0522,'Warszawa Wschodnia','Wschodni'],
-    ['Lotnisko Chopina',52.1658,20.9672,'WAW','Lotnisko Chopina w Warszawie'],
+    ['Lotnisko Chopina',52.1700,20.9732,'WAW','Lotnisko Chopina w Warszawie'],
     ['Metro Centrum',52.2305,21.0108,'Centrum'],
     ['Pałac Kultury i Nauki',52.2317,21.0064,'PKiN','Pałac Kultury'],
     ['Stadion Narodowy',52.2394,21.0456,'PGE Narodowy'],
@@ -99,38 +99,33 @@
     const pair=s.match(/^(\d{2}(?:\.\d+)?)\s*,\s*(\d{2}(?:\.\d+)?)$/);
     return pair?[Number(pair[1]),Number(pair[2])]:lookup.get(stopKey(s));
   }
-  // Własne przedziały budżetowe, nie taryfa. Punkty odniesienia i ograniczenia w GranieTV/README.md.
-  const bands=[[1.5,12,25],[3.5,15,30],[5,20,35],[7,25,45],[9,30,50],[12,35,60],[16,40,75]];
-  const price=km=>{
-    const band=bands.find(row=>km<=row[0]);
-    return band?band[1]+'–'+band[2]+' zł':'';
-  };
   function fareTo(end){
     const start=from.value.trim()?pointOf(from.value):city?.name==='Moja okolica'?[city.lat,city.lon]:null;
     if(!warsaw()||!start||!end||!inWarsaw(...start)||!inWarsaw(...end))return null;
-    const km=Math.round(Math.hypot((start[0]-end[0])*111.3,(start[1]-end[1])*68.3)*10)/10;
-    if(km<0.2||!price(km))return null;
-    return {range:price(km),distance:km.toLocaleString('pl-PL')+' km w linii prostej'};
+    return window.neonFare(start,end,stops);
   }
   function showFares(){
     rides.replaceChildren();rides.hidden=!warsaw();
     if(rides.hidden)return;
     const fare=fareTo(pointOf(to.value));
-    const label=el('div','UberX','fareHead');
+    const label=el('div',fare?.label||window.neonFareExample(6).label,'fareHead');
     rides.append(label);
     if(fare){
       label.append(el('strong',fare.range));
-      rides.append(el('small','Szacunek · '+fare.distance+'. Cena w aplikacji może się różnić.'));
+      if(fare.extra)rides.append(el('div',fare.extra,'fareOther'));
+      rides.append(el('small',[fare.distance,fare.context].filter(Boolean).join(' · ')));
+      rides.append(el('small',(fare.personal?'Twój profil':'Szacunek')+' · '+(fare.known?'OSRM © OpenStreetMap':'przybliżona trasa')+' · bez cen na żywo'));
     }else{
       label.append(el('span','Warszawa · przykłady'));
       const line=el('div','','fareBands');
       for(const km of [3,6,10]){
-        const col=el('div',km+' km');col.append(el('b',price(km)));line.append(col);
+        const col=el('div',km+' km');col.append(el('b',window.neonFareExample(km).range));line.append(col);
       }
-      rides.append(line,el('small','Orientacyjnie według odległości między punktami. Cena w aplikacji może się różnić.'));
+      rides.append(line,el('small','Przykładowe trasy samochodem. Cena w aplikacji może się różnić.'));
     }
   }
   window.neonFareTo=fareTo;
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)showFares()});
   function frame(title,src){
     const map=el('iframe','');map.title=title;map.allowFullscreen=true;
     map.referrerPolicy='no-referrer';map.src=src;return map;
@@ -166,18 +161,25 @@
     const near=el('p','Mapa © OpenStreetMap. ','tripNote');near.append(link('Otwórz mapę ↗','https://www.openstreetmap.org/?mlat='+lat+'&mlon='+lon+'#map=16/'+lat+'/'+lon));atlas.append(near);
   }
   function draw(){
-    for(const item of menu.children)item.setAttribute('aria-pressed',String(item.dataset.layer===layer));
+    window.neonSky?.stop();
+    const active=layer==='windy'?'satellite':layer;
+    for(const item of menu.children)item.setAttribute('aria-pressed',String(item.dataset.layer===active));
     atlas.replaceChildren();atlas.hidden=!layer;
     if(!layer)return;
     const close=button('Zamknij ×',()=>{layer='';draw()});
-    const heading=el('div','','tripHead');heading.append(el('h2',layers.find(x=>x[0]===layer)[1]),close);atlas.append(heading);
+    const heading=el('div','','tripHead');heading.append(el('h2',layers.find(x=>x[0]===active)[1]),close);atlas.append(heading);
+    if(layer==='windy')heading.insertBefore(button('Model',()=>{layer='satellite';draw()}),close);
     if(layer==='food'){restaurants();return}
     if(!city){atlas.append(el('p','Najpierw wybierz miejscowość.','tripNote'));return}
-    const {lat,lon}=city,traffic=layer==='traffic',sat=layer==='satellite';
+    if(layer==='satellite'&&window.neonSkyStart){
+      window.neonSkyStart(city,atlas,heading,()=>{layer='windy';draw()});
+      return;
+    }
+    const {lat,lon}=city,traffic=layer==='traffic',sat=layer==='satellite'||layer==='windy';
     const src=traffic?params('https://embed.waze.com/pl/iframe',{zoom:12,lat,lon}):
-      params('https://embed.windy.com/embed.html',{type:'map',location:'coordinates',metricRain:'mm',metricTemp:'°C',metricWind:'km/h',zoom:8,overlay:layer,product:sat?'satellite':'ecmwf',level:'surface',lat,lon,detailLat:lat,detailLon:lon,marker:'true'});
+      params('https://embed.windy.com/embed.html',{type:'map',location:'coordinates',metricRain:'mm',metricTemp:'°C',metricWind:'km/h',zoom:8,overlay:sat?'satellite':layer,product:sat?'satellite':'ecmwf',level:'surface',lat,lon,detailLat:lat,detailLon:lon,marker:'true'});
     const target=traffic?params('https://www.waze.com/pl/livemap/directions',{latlng:lat+','+lon,zoom:12}):
-      'https://www.windy.com/?'+layer+','+lat+','+lon+',8';
+      'https://www.windy.com/?'+(sat?'satellite':layer)+','+lat+','+lon+',8';
     atlas.append(frame(traffic?'Ruch na drogach · Waze':sat?'Chmury z satelity · Windy':'Prognoza deszczu · Windy',src));
     const footer=el('div','','tripHead');
     footer.append(el('small',traffic?'Ruch i utrudnienia · Waze':sat?'Satelita · Windy':'Prognoza opadów · Windy'),link('Pełna mapa ↗',target));
@@ -190,7 +192,7 @@
     food:'M4 3v6a3 3 0 0 0 6 0V3M7 3v18M19 3c-3 1-5 5-5 10h5m0-10v18'
   };
   for(const [key,name] of layers){
-    const b=button(name,()=>{layer=layer===key?'':key;draw()});
+    const b=button(name,()=>{layer=layer===key||key==='satellite'&&layer==='windy'?'':key;draw()});
     const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
     const mark=document.createElementNS(icon.namespaceURI,'path');mark.setAttribute('d',marks[key]);
     icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');icon.append(mark);b.prepend(icon);
