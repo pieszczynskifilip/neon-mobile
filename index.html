@@ -260,7 +260,9 @@ html.tech body{background:radial-gradient(ellipse at 70% 0,#17359080,transparent
 @media(min-width:650px){.tech .citadel{min-height:238px}}
 
 </style>
-<link rel="stylesheet" href="prasa.css?v=3.3.2">
+<link rel="stylesheet" href="prasa.css?v=3.4.0">
+<link rel="stylesheet" href="miasto.css?v=3.4.0">
+<link rel="stylesheet" href="droga.css?v=3.4.0">
 </head>
 <body>
 <div class="wrap">
@@ -273,7 +275,7 @@ html.tech body{background:radial-gradient(ellipse at 70% 0,#17359080,transparent
 
   <section id="view-home" class="view active">
     <section class="hero">
-      <div class="citadel"><div class="eyebrow">KRONIKA · 3.3</div><h1>Rynek<br>i system</h1></div>
+      <div class="citadel"><div class="eyebrow">KRONIKA · 3.4</div><h1>Rynek<br>i system</h1></div>
       <p id="snapshotLine">Ładowanie statusu…</p>
       <div class="healthLine"><span class="dot" id="healthDot"></span><span id="healthText">Sprawdzam system…</span></div>
       <div class="nowGrid">
@@ -283,6 +285,9 @@ html.tech body{background:radial-gradient(ellipse at 70% 0,#17359080,transparent
       </div>
     </section>
 
+    <button id="cityLead" type="button" data-go-view="city">
+      <span id="cityMini">Pogoda i dojazdy</span><span>Miasto ›</span>
+    </button>
     <button id="pressLead" type="button" class="pressLead">
       <span class="leadCaption"><span>PRASÓWKA</span><span id="leadBadge">OTWÓRZ</span></span>
       <strong id="leadTitle">Giełda i geopolityka</strong>
@@ -316,6 +321,26 @@ html.tech body{background:radial-gradient(ellipse at 70% 0,#17359080,transparent
 
 
 
+  <section id="view-city" class="view" aria-label="Miasto">
+    <div class="cityHead"><h1 id="cityName">Miasto</h1><button id="chooseCity" type="button" hidden>Zmień</button></div>
+    <div id="cityHome" hidden><button type="button" id="goHome">Dom</button><button type="button" id="undoHome">Inne miejsce</button><span id="homeLabel"></span></div>
+    <div id="cityPicker">
+      <form id="citySearch" role="search">
+        <label for="cityQuery">Wybierz miejscowość w Polsce</label>
+        <div><input id="cityQuery" type="search" autocomplete="off" placeholder="Nazwa miejscowości" maxlength="70" minlength="2" required><button>Szukaj</button></div>
+      </form>
+      <p id="cityHint" role="status"></p><div id="cityChoices"></div>
+      <div class="cityOptions"><button type="button" id="cityGPS">Użyj mojej okolicy</button><button type="button" id="forgetCity" hidden>Zapomnij</button></div>
+      <p class="cityNote">Miasto zostaje w przeglądarce. „Moja okolica” działa jednorazowo. Open-Meteo dostaje nazwę lub przybliżony punkt. Mapy łączą się z wybraną usługą po dotknięciu. Adres trasy trafia do wskazanych map dopiero przy otwarciu trasy.</p>
+    </div>
+    <div id="sky" hidden>
+      <div class="skyTop"><span id="skyInfo" role="status"></span><button type="button" id="skyRefresh">Odśwież</button></div>
+      <div id="skyData"></div>
+    </div>
+    <div id="droga"></div>
+    <div id="cityDays"></div>
+    <p class="cityNote">Pogoda <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · Miejscowości <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a><br>Temperatury zaokrąglone. Czas dla Polski.</p>
+  </section>
   <section id="view-market" class="view">
     <section class="marketHero">
       <div class="citadel"><div class="eyebrow">MARKET // 3.3</div><h2 class="marketTitle">Nasdaq‑100<br>i rynki</h2></div>
@@ -447,7 +472,7 @@ html.tech body{background:radial-gradient(ellipse at 70% 0,#17359080,transparent
     <div class="diag">
       <div class="diagItem"><b>Install mode</b><small id="diagStandalone">—</small></div>
       <div class="diagItem"><b>Storage</b><small id="diagStorage">—</small></div>
-      <div class="diagItem"><b>App version</b><small id="diagVersion">3.3.2</small></div>
+      <div class="diagItem"><b>App version</b><small id="diagVersion">3.4.0</small></div>
       <div class="diagItem"><b>Remote version</b><small id="diagRemoteVersion">—</small></div>
     </div>
 
@@ -473,8 +498,9 @@ html.tech body{background:radial-gradient(ellipse at 70% 0,#17359080,transparent
   <nav class="nav">
     <button data-view="home" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V9l4 2V4l5 4 5-4v7l4-2v10H3Zm7 0v-5l2-2 2 2v5"/></svg>HOME</button>
     <button data-view="market"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v15m-2-9h4v5H3zM12 2v20M10 6h4v6h-4zM19 6v14m-2-9h4v6h-4z"/></svg>MARKET</button>
-    <button data-view="capture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l5-8 9-9 4-1-1 5-9 9-8 4Zm6-6 7-7m-6 13h11"/></svg>CAPTURE</button>
-    <button data-view="modules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5-9 5-9-5zm-9 10 9 5 9-5M3 17l9 5 9-5"/></svg>MODULES</button>
+    <button data-view="city"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="2.8"/></svg>MIASTO</button>
+    <button data-view="capture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l5-8 9-9 4-1-1 5-9 9-8 4Zm6-6 7-7m-6 13h11"/></svg>ZAPIS</button>
+    <button data-view="modules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5-9 5-9-5zm-9 10 9 5 9-5M3 17l9 5 9-5"/></svg>MODUŁY</button>
     <button data-view="system"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 5 6 2-2 6-7 7-7-7-2-6 6-2zM12 8l3 4-3 4-3-4z"/></svg>SYSTEM</button>
   </nav>
 </div>
@@ -500,7 +526,7 @@ html.tech body{background:radial-gradient(ellipse at 70% 0,#17359080,transparent
 <div class="toast" id="toast"></div>
 
 <script>
-const APP_VERSION='3.3.2';
+const APP_VERSION='3.4.0';
 const STORAGE_KEY='neon_config_v1';
 const NOTES_KEY='neon_capture_v1';
 
@@ -738,12 +764,13 @@ function saveCapture(){
   const n=getNotes();n.unshift({id:String(Date.now()),ts:new Date().toISOString(),category:$('captureCategory').value,text:t});setNotes(n);$('captureText').value='';toast('✓ ZAPISANO LOKALNIE');
 }
 function showView(name){
-  const tech=name==='market'||name==='system';
+  const tech=name==='market'||name==='system'||name==='city';
   document.documentElement.classList.toggle('tech',tech);
   document.querySelector('meta[name=theme-color]').content=tech?'#060b19':'#100e12';
   if(name==='market' && !document.querySelector('#view-market.active'))loadMarketIntel(false);
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));
   document.querySelectorAll('.nav button[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name));
+  window.neonCityView?.(name);
   scrollTo({top:0,behavior:'smooth'});
 }
 function updateDiagnostics(){
@@ -1046,7 +1073,9 @@ if('serviceWorker' in navigator){
   }).catch(()=>updateDiagnostics());
 }
 </script>
-<script src="tematy.js?v=3.3.2"></script>
-<script src="prasa.js?v=3.3.2"></script>
+<script src="tematy.js?v=3.4.0"></script>
+<script src="prasa.js?v=3.4.0"></script>
+<script src="droga.js?v=3.4.0"></script>
+<script src="miasto.js?v=3.4.0"></script>
 </body>
 </html>

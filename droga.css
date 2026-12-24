@@ -1,0 +1,33 @@
+#droga{margin:14px 0;color:#eaf5ff}
+#droga h2{font-size:18px;margin:0}
+#droga .tripCard,#atlas,#rides{margin-top:12px;background:linear-gradient(145deg,#101e35,#091326 66%);border:1px solid var(--edge);border-radius:12px;padding:12px}
+#droga button,#droga a{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;min-height:44px;color:#99ece9;font:600 14px/1.26 system-ui;cursor:pointer;padding:7px}
+#droga a{border:1px solid var(--edge);border-radius:7px;background:#0b1c2f}
+#droga .mapSwitch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#droga .mapSwitch button{display:flex;flex-direction:column;gap:6px;min-height:64px;color:#d9ecfe;background:linear-gradient(150deg,#193256,#0b172a);border:1px solid #335677;font-size:13px;border-radius:9px}
+#droga .mapSwitch svg{width:24px;height:24px;stroke:var(--ice);stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#droga [aria-pressed=true],#droga .mapSwitch [aria-pressed=true]{border-color:#9cefeb;background:#123d4c;color:#b9fffa}
+#droga .tripHead,#droga .tripMore{display:flex;align-items:center;justify-content:space-between;gap:5px}
+#droga .tripHead button,#droga .tripMore button,#droga .tripHead a{background:transparent;border:none;font-size:13px}
+#droga .tripHead small{font-size:12px;color:var(--quiet)}
+#trip label{display:flex;align-items:center;color:var(--quiet);margin:7px 0;gap:8px;font-size:13px}
+#trip input{margin-left:auto;width:calc(100% - 51px);font-weight:450}
+#trip input::placeholder,#rides input::placeholder{font-size:13px;color:#92abc3}
+#droga .tripModes,#droga .mapTools,#droga .foodList,#rides .bid{display:grid;gap:6px;grid-template-columns:1.65fr 1fr 1fr;margin-top:12px}
+#trip .tripModes button:first-child{color:#08202b;border-color:#96ebea;background:#94ebe7}
+#droga .mapTools,#droga .foodList{grid-template-columns:1fr 1fr}
+#droga .foodList button{font-size:13px;flex-direction:column;align-items:flex-start;text-align:left;overflow-wrap:anywhere;gap:3px}
+#droga .foodList small{font-size:12px;font-weight:450;color:#b2c5e0}
+#droga iframe{display:block;width:100%;height:clamp(335px,53vh,520px);border:0;border-radius:7px;margin:10px 0}
+#droga .tripNote{color:var(--quiet);font-size:13px;line-height:1.48;margin:6px 0}
+#droga .tripNote:empty{display:none}
+#droga .tripNote a{border:none;background:none;display:inline}
+#rides summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;cursor:pointer;font-size:16px;font-weight:640}
+#rides summary span{color:var(--ice);font-size:13px}
+#rides .bid{grid-template-columns:1.35fr 1fr 1fr;margin:6px auto}
+#rides input{padding:9px}
+#rides #rideBody>p:nth-last-child(2){color:var(--ice);font-size:15px}
+@media(max-width:365px){#droga .mapSwitch button{padding:4px 1px;font-size:12px}
+#droga .tripModes button{font-size:13px}
+#droga .tripCard,#atlas,#rides{padding-inline:9px}}
+@media(min-width:660px){#droga .foodList{grid-template-columns:repeat(4,1fr)}}
