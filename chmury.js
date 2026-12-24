@@ -40,7 +40,7 @@
    const real=make('button','Satelita');real.id='realSky';real.onclick=satellite;
    heading.insertBefore(real,heading.lastChild);
    const root=make('div','');root.id='cloudView';atlas.append(root);
-   root.innerHTML='<div class="skyWorld"><canvas class="cloudPaint" width="520" height="420" hidden></canvas>'+
+   root.innerHTML='<div class="skyWorld"><canvas class="cloudPaint" width="720" height="720" hidden></canvas>'+
      '<div class="cloudStamp"><b></b><small></small></div><div class="skyCenter" hidden></div>'+
      '<div class="cloudMessage" role="status">Pobieram prognozę…</div></div>'+
      '<div class="skyLevels" hidden></div><div id="cloudHours"></div>'+
@@ -49,7 +49,7 @@
    const title=$('.cloudStamp b'),subtitle=$('.cloudStamp small'),center=$('.skyCenter');
    const name=city.name==='Moja okolica'?'Okolica':city.name;
    title.textContent=name;subtitle.textContent='Model zachmurzenia';
-   if(tv){canvas.width=700;canvas.height=388}
+   if(tv){canvas.width=1680;canvas.height=932}
    const params={lat,lon,dx,dy};
    const restore=window.neonSkyMap?.(world,params);
    if(!restore)mobileMap(world,lat,lon,dx,dy);
