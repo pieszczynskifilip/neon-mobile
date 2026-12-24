@@ -179,7 +179,7 @@
      else if(!closed)load();
    }
    document.addEventListener('visibilitychange',visibility);
-   window.neonSky={mode,key(k){
+   window.neonSky={mode,repaint(){render(index,false)},key(k){
      if(k==='Left'||k==='Right'){pause();render(index+(k==='Right'?1:-1),false);return true}
      if(k==='Up'||k==='Down'){selectLevel(level+(k==='Up'?1:-1));return true}
      if(k==='A'){if(frames)toggle();else load();return true}
