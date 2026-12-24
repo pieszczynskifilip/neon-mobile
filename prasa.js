@@ -29,7 +29,7 @@
   let prefs=read('prefs',null);
   if(!Array.isArray(prefs))prefs=interests.slice(0,4).map(x=>x[0]);
   let last=Number(read('last',0))||0,filter='all',focus='',onlyNew=false,recent=false,limit=6;
-  let points=[],feed=null,loading=false,error=false,checked=0;
+  let points=[],feed=null,direct=null,loading=false,error=false,checked=0;
   let expanded=new Set();
   const timePL=t=>new Intl.DateTimeFormat('pl-PL',{timeZone:'Europe/Warsaw',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}).format(t);
   const age=t=>{const m=Math.floor((now()-t)/60000);return m<1?'teraz':m<60?m+' min temu':m<1440?Math.floor(m/60)+' godz. temu':timePL(t)};
@@ -53,7 +53,13 @@
     return {generated:raw.generated,items,ok:[...new Set(items.map(i=>i.source))]};
   }
   function score(){
-    points=NEONpress.rank((feed?.items||[]).filter(m=>now()-m.time<72*H)).map(m=>{
+    const items=[...(direct?.items||[]),...(feed?.items||[])];
+    const seen=new Set();
+    points=NEONpress.rank(items.filter(m=>{
+      if(now()-m.time>=72*H||seen.has(m.url))return false;
+      seen.add(m.url);
+      return true;
+    })).map(m=>{
       const match=interests.filter(([id,,re])=>prefs.includes(id)&&re.test(m.title));
       const bonus=match.reduce((s,t)=>s+t[3],0);
       return {...m,why:match.map(t=>t[1]),score:m.score+Math.min(bonus,32)*Math.pow(.5,(now()-m.time)/(12*H))};
@@ -96,13 +102,15 @@
     const total=points.filter(isNew).length;
     const top=points[0];
     const aged=!feed||now()-feed.generated>H;
-    const status=error?'Brak połączenia z kanałem':aged?'Starszy odczyt':'Odczyt RSS';
+    const status=error?'Brak połączenia z RSS':aged?'Starszy odczyt':'Odczyt RSS';
     display('leadBadge',error||aged?'ARCHIWUM':total?'NOWE · '+total:'OTWÓRZ');
     display('newsCount',total?'· '+total:'');
     display('leadTitle',top?.title||(loading?'Sprawdzam źródła…':'Brak aktualnych wiadomości'));
     display('leadMeta',top?top.source+' · '+age(top.time)+' · '+top.markets.slice(0,2).join(' / '):'Giełda, makro i geopolityka');
-    display('pressStamp',feed?status+' • '+timePL(feed.generated)+' PL · '+feed.ok.length+' źr.':loading?'Pobieram…':'Brak aktualnego odczytu');
-    display('pressSources',feed?'Widoczne źródła • '+feed.ok.join(', ')+'. Kanały bez aktualnych wpisów lub niedostępne • '+(Object.keys(publishers).filter(k=>!feed.ok.includes(k)).join(', ')||'brak')+'.':'Oczekuję na aktualne dane RSS.');
+    const stamp=feed?status+' • '+timePL(feed.generated)+' PL · '+feed.ok.length+' źr.':loading?'Pobieram…':'Brak zbiorczego RSS';
+    display('pressStamp',stamp+(direct?' · CNBC '+timePL(direct.generated)+' PL':''));
+    const sources=[...new Set([...(feed?.ok||[]),...(direct?.ok||[])])];
+    display('pressSources',sources.length?'Widoczne źródła • '+sources.join(', ')+'. Kanały bez aktualnych wpisów lub niedostępne • '+(Object.keys(publishers).filter(k=>!sources.includes(k)).join(', ')||'brak')+'.':'Oczekuję na aktualne dane RSS.');
     document.querySelectorAll('[data-topic]').forEach(b=>b.setAttribute('aria-pressed',String(filter===b.dataset.topic)));
     get('pressNew').setAttribute('aria-pressed',String(onlyNew));
     display('pressNew',last?'Od wizyty · '+total:'Pierwsza wizyta');
@@ -131,6 +139,32 @@
       return clean(await response.json());
     }finally{clearTimeout(timer)}
   }
+  // CNBC zezwala na bezpośredni dostęp w przeglądarce. Nie zmieniaj czasu wspólnego RSS.
+  async function cnbc(){
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6000);
+    try{
+      const r=await fetch('https://www.cnbc.com/id/100003114/device/rss/rss.html',{
+        cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:controller.signal
+      });
+      if(!r.ok||Number(r.headers.get('content-length'))>2097152)throw Error('CNBC');
+      const raw=await r.text();
+      if(raw.length>2097152||/<!DOCTYPE|<!ENTITY/i.test(raw))throw Error('XML');
+      const doc=new DOMParser().parseFromString(raw,'application/xml');
+      if(doc.querySelector('parsererror'))throw Error('XML');
+      const items=[];
+      for(const row of [...doc.querySelectorAll('item')].slice(0,40)){
+        const value=k=>row.querySelector(k)?.textContent.trim()||'';
+        const title=value('title').replace(/\s+/g,' '),link=value('link'),stamp=value('pubDate');
+        if(!title||/[<>]/.test(title)||!/(?:GMT|UTC|Z|[+-]\d\d:?\d\d)$/i.test(stamp))continue;
+        if(!/^https?:\/\/(?:www\.)?cnbc\.com\/[^/]/i.test(link)||link.length>2048||/[\s\\<>]/.test(link))continue;
+        const url=new URL(link);
+        items.push({title,url:'https://'+url.hostname+url.pathname,time:Date.parse(stamp),category:'market',source:'CNBC'});
+      }
+      const extra=clean({generated:now(),items});
+      extra.items=extra.items.sort((a,b)=>b.time-a.time).slice(0,14);
+      return extra;
+    }finally{clearTimeout(timer)}
+  }
   async function refresh(force=false){
     if(loading||document.hidden||(!force&&now()-checked<180000))return;
     checked=now();loading=true;get('pressRefresh').disabled=true;display('pressRefresh','Pobieram…');
@@ -139,7 +173,17 @@
       try{fresh=await fetchFeed(base+'?v='+Math.floor(now()/180000),false)}catch{fresh=await fetchFeed(backup,true)}
       if(!feed||fresh.generated>=feed.generated){feed=fresh;save('cache',feed)}
       error=false;
-    }catch{error=true}finally{
+    }catch{error=true}
+    try{
+      if(!error&&feed&&now()-feed.generated<=H/4)direct=null;
+      else if(!document.hidden){
+        direct=await cnbc();
+        save('cnbc',direct);
+      }
+    }catch{
+      // Zachowaj ostatni udany odczyt wraz z jego rzeczywistym czasem.
+      if(direct&&now()-direct.generated>H)direct=null;
+    }finally{
       loading=false;get('pressRefresh').disabled=false;display('pressRefresh','Odśwież');score();view();
     }
   }
@@ -182,6 +226,10 @@
   };
   get('pressSources').parentNode.append(download);
   try{feed=clean(read('cache',null))}catch{}
+  try{
+    const cached=clean(read('cnbc',null));
+    if(cached.ok.length===1&&cached.ok[0]==='CNBC'&&cached.generated>(feed?.generated||0)&&now()-cached.generated<H)direct=cached;
+  }catch{}
   score();view();refresh();
   const revisit=()=>{
     if(document.hidden)return;
